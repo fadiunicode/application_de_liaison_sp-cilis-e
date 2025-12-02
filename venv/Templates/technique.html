@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Dashboard - SB Admin</title>
+        <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="static/assets/css6/styles.css" rel="stylesheet" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+       <style>
+/* ----------- FONTES ET VARIABLES ----------- */
+body, .table-modern, .table-modern th, .table-modern td {
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+}
+
+:root {
+  --primary: #2563eb;
+  --primary-light: #60a5fa;
+  --primary-dark: #1e3a8a;
+  --glass-bg-light: linear-gradient(120deg, #e5e7eb 0%, #c7d2fe 100%);
+  --glass-bg-dark: rgba(30,40,60,0.82);
+  --glass-border-light: rgba(120,160,220,0.19);
+  --glass-border-dark: rgba(74,144,226,0.38);
+  --glass-shadow: 0 8px 32px rgba(31,38,135,0.13);
+  --text-light: #1e293b;
+  --text-dark: #eaf6ff;
+  --btn-glass: linear-gradient(90deg, #3b82f6 0%, #1e3a8a 100%);
+  --btn-glass-hover: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
+  --bg-gradient-light: linear-gradient(120deg, #e5e7eb 0%, #c7d2fe 100%);
+  --bg-gradient-dark: linear-gradient(135deg, #181f2c 0%, #232c43 100%);
+}
+
+/* ----------- CORPS ----------- */
+body {
+  background: var(--bg-gradient-light);
+  min-height: 100vh;
+  color: var(--text-light);
+  transition: background 0.5s, color 0.5s;
+}
+
+/* ----------- NAVBAR & SIDEBAR ----------- */
+.navbar, .sb-sidenav-dark {
+  background: rgba(38, 84, 129, 0.85) !important;
+  box-shadow: 0 8px 32px rgba(38, 84, 129, 0.18) !important;
+  backdrop-filter: blur(14px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+  border: none !important;
+}
+.sb-sidenav-dark {
+  border-right: 1px solid rgba(255,255,255,0.10);
+  border-radius: 0 18px 18px 0;
+}
+.sb-sidenav-dark .sb-sidenav-menu .nav-link,
+.sb-sidenav-dark .sb-sidenav-menu-heading,
+.sb-sidenav-footer {
+  color: #eaf6ff !important;
+}
+.sb-sidenav-dark .sb-sidenav-menu .nav-link:hover,
+.sb-sidenav-dark .sb-sidenav-menu .nav-link.active {
+  background: rgba(255,255,255,0.10);
+  color: #fff !important;
+  box-shadow: 0 2px 12px rgba(38, 84, 129, 0.13);
+}
+
+/* ----------- TITRES ----------- */
+h1, h2, .table-modern thead th {
+  color: var(--primary-dark);
+  text-shadow: 
+    0 0 4px var(--primary-light),
+    0 2px 6px var(--primary-dark);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: none;
+  transition: color 0.3s;
+}
+
+/* ----------- MODAL ----------- */
+.modal-content {
+  background: rgba(38, 84, 129, 0.35);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(38, 84, 129, 0.18);
+  color: var(--text-dark);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ----------- CARDS ----------- */
+.card {
+  background: rgba(236, 242, 255, 0.85);
+  border: 1px solid var(--glass-border-light);
+  box-shadow: var(--glass-shadow);
+  border-radius: 18px;
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  color: var(--text-light);
+  overflow: hidden;
+  transition: background 0.5s, color 0.5s;
+}
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--glass-border-light);
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+.card:hover {
+  box-shadow: 0 10px 30px #2563eb44;
+}
+
+/* ----------- TABLEAU GLASS ----------- */
+.table-modern {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(228, 241, 255, 0.93);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.22);
+  border: 1px solid rgba(120,160,220,0.13);
+  transition: background-color 0.3s;
+}
+.table-modern::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(255,255,255,0.13), rgba(255,255,255,0.08));
+  opacity: 0.7;
+  z-index: 0;
+  filter: blur(1px) brightness(1.08);
+}
+.table-modern thead th {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #eaf6ff;
+  text-align: center;
+  padding: 14px 16px;
+  font-weight: 700;
+  text-transform: capitalize;
+  border: none;
+  z-index: 1;
+}
+.table-modern td {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  color: var(--primary-dark);
+  text-align: center;
+  background: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  position: relative;
+  z-index: 1;
+}
+.table-modern td:hover {
+  overflow: visible;
+  white-space: normal;
+  background: rgba(255,255,255,0.15);
+  z-index: 2;
+}
+.table-modern tbody tr {
+  background: rgba(200, 220, 255, 0.13);
+  box-shadow: 0 2px 16px rgba(44, 62, 80, 0.11);
+  transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+.table-modern tbody tr:hover {
+  background: rgba(74, 144, 226, 0.25);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(74, 144, 226, 0.18);
+  transform: scale(1.005);
+}
+
+
+/* ----------- BOUTONS ----------- */
+.btn-modern, .btn-glass, .btn-success, .btn-danger, .btn-primary, .btn-secondary {
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+  color: #fff !important;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 12px #2563eb33;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+.btn-modern:hover, .btn-glass:hover, .btn-success:hover, .btn-danger:hover, .btn-primary:hover, .btn-secondary:hover {
+  background: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
+  box-shadow: 0 6px 24px #60a5fa99;
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* ----------- DARK MODE ----------- */
+[data-bs-theme="dark"] body {
+  background: var(--bg-gradient-dark);
+  color: var(--text-dark);
+}
+[data-bs-theme="dark"] .navbar,
+[data-bs-theme="dark"] .sb-sidenav-dark,
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .table-modern {
+  background: var(--glass-bg-dark) !important;
+  border: 1px solid var(--glass-border-dark) !important;
+  color: var(--text-dark) !important;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.3) !important;
+}
+[data-bs-theme="dark"] .table-modern thead th {
+  background: linear-gradient(90deg, #223a5f 0%, #2563eb 100%);
+  color: #a8c0ff;
+  text-shadow: 0 0 12px var(--primary-light), 0 2px 8px #223a5f;
+}
+[data-bs-theme="dark"] .table-modern tbody tr {
+  background: rgba(30, 40, 60, 0.55);
+}
+[data-bs-theme="dark"] .table-modern tbody tr:hover {
+  background: rgba(59, 130, 246, 0.23);
+}
+[data-bs-theme="dark"] .table-modern td {
+  color: #ffffff !important;
+}
+[data-bs-theme="dark"] h1, [data-bs-theme="dark"] h2 {
+  color: #a8c0ff;
+  text-shadow: 0 0 20px var(--primary-light), 0 2px 12px #223a5f;
+}
+[data-bs-theme="dark"] .btn-modern,
+[data-bs-theme="dark"] .btn-glass {
+  background: linear-gradient(90deg, #60a5fa 0%, #223a5f 100%);
+}
+[data-bs-theme="dark"] .btn-modern:hover,
+[data-bs-theme="dark"] .btn-glass:hover {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+}
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 6px #60a5fa, 0 0 12px #2563eb;
+  }
+  50% {
+    text-shadow: 0 0 12px #60a5fa, 0 0 24px #2563eb;
+  }
+}
+
+.logo-container span {
+  animation: glow 2.5s ease-in-out infinite;
+  color: #2563eb;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+/* ----------- LED BOUTONS NAVBAR ----------- */
+.navbar .btn {
+  background: linear-gradient(90deg, #3b82f6 0%, #1e3a8a 100%);
+  border: none;
+  color: #fff !important;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow:
+    0 0 8px #60a5fa,
+    0 0 16px #2563eb,
+    0 0 24px #2563eb66;
+  transition: all 0.25s ease-in-out;
+}
+
+.navbar .btn:hover {
+  background: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
+  transform: scale(1.05) translateY(-2px);
+  box-shadow:
+    0 0 10px #60a5fa,
+    0 0 20px #60a5fa,
+    0 0 28px #2563eb;
+}
+
+.navbar .btn:active {
+  transform: scale(0.95) translateY(2px);
+  box-shadow: 0 2px 8px #2563eb88;
+}
+#sidebarToggle,
+#sidebarToggle:focus,
+#sidebarToggle:hover {
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  color: #eaf6ff !important;
+  outline: none !important;
+  border: none !important;
+  transition: none !important;
+}
+#sidebarToggle i {
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+.corporate-glow {
+  color: #eaf6ff;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  text-shadow:
+    0 0 8px #60a5fa,
+    0 0 16px #2563eb,
+    0 2px 6px #1e3a8a,
+    0 0 32px #60a5fa;
+  font-weight: 900;
+  transition: text-shadow 0.3s, color 0.3s;
+  animation: glow-corporate 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes glow-corporate {
+  0% {
+    text-shadow:
+      0 0 8px #60a5fa,
+      0 0 16px #2563eb,
+      0 2px 6px #1e3a8a,
+      0 0 32px #60a5fa;
+  }
+  100% {
+    text-shadow:
+      0 0 16px #60a5fa,
+      0 0 32px #2563eb,
+      0 2px 12px #1e3a8a,
+      0 0 48px #60a5fa;
+  }
+}
+</style>
+    </head>
+    <body class="sb-nav-fixed">
+        <nav class="sb-topnav navbar navbar-expand">
+            <a class="navbar-brand ps-3 d-flex align-items-center" href="index.html">
+                <img src="{{ url_for('static', filename='assets/images1/logo-at.png') }}" alt="Logo Algérie Télécom" width="30" height="30" class="me-2">
+                <span class="fw-bold">Technique</span>
+            </a>
+            
+            <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!" style="transform: translateX(-6px);">
+                <i class="fas fa-bars text-white"></i>
+            </button>
+            
+            <div class="ms-auto d-flex align-items-center">
+                <button id="theme-toggle" class="btn btn-link me-3 theme-toggle" title="Toggle theme">
+                    <i class="fas fa-moon fa-lg text-white"></i>
+                </button>
+                
+                <a href="#" class="btn btn-link position-relative me-3" id="notification-icon">
+                    <i class="fas fa-bell fa-lg text-white"></i>
+                    <span id="notification-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger notification-badge" style="display: none;">0</span>
+                </a>
+                
+                <a href="#" class="btn btn-link me-3">
+                    <i class="fas fa-home fa-lg text-white"></i>
+                </a>
+            </div>
+        </nav>
+        
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+                <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                    <div class="sb-sidenav-menu">
+                        <div class="nav">
+                            <div class="sb-sidenav-menu-heading text-white">Interface</div>
+                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
+                                <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+                                Gestion
+                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                            </a>
+                            <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    <a class="nav-link" href="technique">Etude de faisabilité des nouvelle demandes</a>
+                                    <a class="nav-link" href="devis">Création de devis</a>
+                                    <a class="nav-link" href="sendstate">Etat d'installation</a>
+                                    <a class="nav-link" href="modification">Etude de modification</a>
+                                    <a class="nav-link" href="statistique">Statistiques</a>
+
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sb-sidenav-footer text-white">
+                        <div class="small">Connecté en tant que:</div>
+                        Utilisateur Technique
+                    </div>
+                </nav>
+            </div>
+            
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid px-4" style="background-color: inherit;">
+                        <h1 class="mt-4">Etude de faisabilité</h1>
+                        <ol class="breadcrumb mb-4">
+                            <li class="breadcrumb-item active">Demandes de Liaisons spécialisées</li>
+                        </ol>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-table me-1"></i>
+                                    <span class="fw-bold">Demandes en attente</span>
+                                </div>
+                                <button class="btn btn-modern">
+                                    <i class="fas fa-plus me-1"></i> Nouvelle demande
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive" style="max-width: 100%; overflow-x: auto;">
+                                <table id="pendingRequestsTable" class="table table-modern table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>ID Demande</th>
+                                            <th>Client</th>
+                                            <th>Extrémité A</th>
+                                            <th>Extrémité B</th>
+                                            <th>Type de liaison</th>
+                                            <th>Nom de l'institution</th>
+                                            <th>Date de demande</th>
+                                            <th>Statut</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pendingRequestsBodysss">
+                                        <tr>
+                                            <td>LS-2023-001</td>
+                                            <td>Ministère de la Santé</td>
+                                            <td>Alger Centre</td>
+                                            <td>Hydra</td>
+                                            <td>Fibre optique</td>
+                                            <td>Hôpital Mustapha</td>
+                                            <td>15/06/2023</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-modern">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-modern">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>LS-2023-002</td>
+                                            <td>Université d'Alger</td>
+                                            <td>Bab Ezzouar</td>
+                                            <td>Ben Aknoun</td>
+                                            <td>Radio</td>
+                                            <td>Faculté des Sciences</td>
+                                            <td>18/06/2023</td>
+                                            <td>
+                                               
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                 </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                
+               
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+        <script>
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            
+$            const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const currentTheme = localStorage.getItem('theme') || (userPrefersDark ? 'dark' : 'light');
+            
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
+                    htmlElement.setAttribute('data-bs-theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    htmlElement.setAttribute('data-bs-theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+            
+            var socket = io.connect('http://' + document.domain + ':' + location.port +'/notifications');
+            const currentUserId = 1; 
+            
+            socket.on('new_notification', function(data) {
+                if (data.user_id === currentUserId) {
+                    const notificationCount = document.getElementById('notification-count');
+                    notificationCount.style.display = 'inline-block';
+                    const currentCount = parseInt(notificationCount.textContent) || 0;
+                    notificationCount.textContent = currentCount + 1;
+                    
+                    notificationCount.classList.add('animate__animated', 'animate__bounce');
+                    setTimeout(() => {
+                        notificationCount.classList.remove('animate__animated', 'animate__bounce');
+                    }, 1000);
+                }
+            });
+            
+            setTimeout(() => {
+                socket.emit('new_notification', {user_id: currentUserId});
+            }, 3000);
+        </script>
+    </body>
+</html>
+                
+               
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+        <script>
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            
+            const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const currentTheme = localStorage.getItem('theme') || (userPrefersDark ? 'dark' : 'light');
+            
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
+                    htmlElement.setAttribute('data-bs-theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    htmlElement.setAttribute('data-bs-theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+            
+            var socket = io.connect('http://' + document.domain + ':' + location.port +'/notifications');
+            const currentUserId = 1;
+            socket.on('new_notification', function(data) {
+                if (data.user_id === currentUserId) {
+                    const notificationCount = document.getElementById('notification-count');
+                    notificationCount.style.display = 'inline-block';
+                    const currentCount = parseInt(notificationCount.textContent) || 0;
+                    notificationCount.textContent = currentCount + 1;
+                    
+                    notificationCount.classList.add('animate__animated', 'animate__bounce');
+                    setTimeout(() => {
+                        notificationCount.classList.remove('animate__animated', 'animate__bounce');
+                    }, 1000);
+                }
+            });
+            
+            setTimeout(() => {
+                socket.emit('new_notification', {user_id: currentUserId});
+            }, 3000);
+        </script>
+    
+                </main>
+                
+                
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+        <script>
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            
+            const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const currentTheme = localStorage.getItem('theme') || (userPrefersDark ? 'dark' : 'light');
+            
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
+                    htmlElement.setAttribute('data-bs-theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    htmlElement.setAttribute('data-bs-theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+            
+            var socket = io.connect('http://' + document.domain + ':' + location.port +'/notifications');
+            const currentUserId = 1; 
+            
+            socket.on('new_notification', function(data) {
+                if (data.user_id === currentUserId) {
+                    const notificationCount = document.getElementById('notification-count');
+                    notificationCount.style.display = 'inline-block';
+                    const currentCount = parseInt(notificationCount.textContent) || 0;
+                    notificationCount.textContent = currentCount + 1;
+                    
+                    notificationCount.classList.add('animate__animated', 'animate__bounce');
+                    setTimeout(() => {
+                        notificationCount.classList.remove('animate__animated', 'animate__bounce');
+                    }, 1000);
+                }
+            });
+            
+            setTimeout(() => {
+                socket.emit('new_notification', {user_id: currentUserId});
+            }, 3000);
+        </script>
+    
+                </main>
+                
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="static/assets/js6/scripts.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+        <script src="static/assets/assets6/demo/chart-area-demo.js"></script>
+        <script src="static/assets/assets6/demo/chart-bar-demo.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
+        <script src="static/assets/js6/datatables-simple-demo.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+        <script>
+            var socket = io.connect('http://' + document.domain + ':' + location.port);
+        
+            socket.on('new_notification', function(data) {
+                const notificationCount = document.getElementById('notification-count');
+                notificationCount.style.display = 'inline-block';
+                notificationCount.textContent = parseInt(notificationCount.textContent) + 1;
+            });
+        
+function loadNotifications() {
+    fetch('/get_notifications')
+        .then(response => response.json())
+        .then(data => {
+            const notificationCount = document.getElementById('notification-count');
+            if (data.notifications && data.notifications.length > 0) {
+                notificationCount.style.display = 'inline-block';
+                notificationCount.textContent = data.notifications.length;
+            } else {
+                notificationCount.style.display = 'none';
+                notificationCount.textContent = '0';
+            }
+        });
+}
+
+document.getElementById('notification-icon').addEventListener('click', function(e) {
+    e.preventDefault();
+    loadAndDisplayNotifications();
+    var modal = new bootstrap.Modal(document.getElementById('notificationsModal'));
+    modal.show();
+});
+
+        
+            document.getElementById('notification-icon').addEventListener('click', function() {
+                fetch('/clear_notifications', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const notificationCount = document.getElementById('notification-count');
+                            notificationCount.style.display = 'none';
+                            notificationCount.textContent = '0';
+                        }
+                    });
+            });
+        
+            loadNotifications();
+        </script>
+        
+<div class="modal fade" id="notificationsModal" tabindex="-1" aria-labelledby="notificationsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="notificationsModalLabel">Notifications</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notificationsList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>      
+<script>
+    function loadAndDisplayNotifications() {
+    fetch('/get_notifications')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            const notificationsList = document.getElementById('notificationsList');
+            if (!notificationsList) {
+                console.error('Notifications list element not found');
+                return;
+            }
+            
+            notificationsList.innerHTML = '';
+
+            if (data.notifications && data.notifications.length > 0) {
+                data.notifications.forEach(notification => {
+                    const row = document.createElement('tr');
+                    row.dataset.id = notification.id;
+                    row.innerHTML = `
+                        <td>${notification.id}</td>
+                        <td>${notification.message}</td>
+                        <td>${notification.created_at}</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm transmit-btn" 
+                                    data-notification-id="${notification.id}">
+                                lire
+                            </button>
+                        </td>
+                    `;
+                    notificationsList.appendChild(row);
+                });
+            } else {
+                notificationsList.innerHTML = '<tr><td colspan="4" class="text-center">Aucune notification</td></tr>';
+            }
+        })
+        .catch(error => {
+            console.error('Error loading notifications:', error);
+            const notificationsList = document.getElementById('notificationsList');
+            if (notificationsList) {
+                notificationsList.innerHTML = '<tr><td colspan="4" class="text-center text-danger">Erreur de chargement</td></tr>';
+            }
+        });
+}
+    
+  function transmitNotification(notificationId) {
+    fetch('/transmit_notification', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ notification_id: notificationId })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('notificationsModal'));
+            if (modal) modal.hide();
+            
+const notificationRow = document.querySelector(`#notificationsList tr[data-id="${notificationId}"]`);
+if (notificationRow) notificationRow.remove();
+            
+            updateNotificationCount(-1);
+            loadPendingRequests();
+        }
+    })
+    .catch(error => console.error('Erreur:', error));
+}
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadPendingRequests();
+    
+    const socket = io.connect('http://' + document.domain + ':' + location.port + '/technical');
+    
+    socket.on('new_technical_notification', function(data) {
+        loadPendingRequests();
+        
+        const notificationCount = document.getElementById('notification-count');
+        notificationCount.style.display = 'inline-block';
+        notificationCount.textContent = parseInt(notificationCount.textContent || '0') + 1;
+    });
+});
+
+
+function validateRequest(requestId, isApproved) {
+    const status = isApproved ? 'validé' : 'refusé';
+    
+    fetch('/update_liaison_status', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 
+            request_id: requestId,
+            status: status
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const requestRow = document.querySelector(`tr[data-request-id="${requestId}"]`);
+            if (requestRow) {
+                const statusCell = requestRow.querySelector('.status-cell');
+                statusCell.innerHTML = isApproved 
+                    ? '<span class="badge bg-success">Validé</span>'
+                    : '<span class="badge bg-danger">Refusé</span>';
+                
+                const actionsCell = requestRow.querySelector('.actions-cell');
+                actionsCell.innerHTML = ''; 
+            }
+        } else {
+            alert('Erreur: ' + (data.error || 'Échec de la validation'));
+        }
+    })
+    .catch(error => {
+        alert('Erreur: ' + error.message);
+    });
+}
+
+
+
+function loadPendingRequests() {
+    fetch('/get_read_liaisons')
+        .then(response => response.json())
+        .then(data => {
+            let tbody = document.getElementById('pendingRequestsBodysss');
+            tbody.innerHTML = '';
+
+            data.forEach(req => {
+                const isProcessed = req.faisabilitee && req.faisabilitee !== 'en attente';
+                
+                let statusBadge = '';
+                if (req.faisabilitee === 'validé') {
+                    statusBadge = '<span class="badge bg-success">Validé</span>';
+                } else if (req.faisabilitee === 'refusé') {
+                    statusBadge = '<span class="badge bg-danger">Refusé</span>';
+                } else {
+                    statusBadge = '<span class="badge bg-warning text-dark">En attente</span>';
+                }
+
+                let actionButtons = isProcessed 
+                    ? '<em>Action terminée</em>'
+                    : `
+                        <button class="btn btn-success btn-sm btn-validate" data-id="${req.id}">
+                            <i class="fas fa-check"></i> Valider
+                        </button>
+                        <button class="btn btn-danger btn-sm btn-reject" data-id="${req.id}">
+                            <i class="fas fa-times"></i> Refuser
+                        </button>
+                    `;
+
+                let row = `<tr data-request-id="${req.id}">
+                    <td>${req.id}</td>
+                    <td>${req.client || req.nom}</td>
+                    <td>${req.extremite_a}</td>
+                    <td>${req.extremite_b}</td>
+                    <td>${req.type_liaison}</td>
+                    <td>${req.institution}</td>
+                    <td>${req.date}</td>
+                    <td class="status-cell">${statusBadge}</td>
+                    <td class="actions-cell">${actionButtons}</td>
+                </tr>`;
+                
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+
+            addEventListeners();
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            alert('Erreur lors du chargement des demandes');
+        });
+}
+
+
+function addEventListeners() {
+    document.querySelectorAll('.btn-validate').forEach(button => {
+        button.addEventListener('click', function() {
+            const requestId = this.getAttribute('data-id');
+            if (confirm('Êtes-vous sûr de vouloir valider cette demande ?')) {
+                validateRequest(requestId, true);
+            }
+        });
+    });
+
+    document.querySelectorAll('.btn-reject').forEach(button => {
+        button.addEventListener('click', function() {
+            const requestId = this.getAttribute('data-id');
+            if (confirm('Êtes-vous sûr de vouloir refuser cette demande ?')) {
+                validateRequest(requestId, false);
+            }
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadPendingRequests(); 
+});
+
+
+    function updateNotificationCount(delta) {
+        const notificationCount = document.getElementById('notification-count');
+        let count = parseInt(notificationCount.textContent) || 0;
+        count = Math.max(0, count + delta);
+        if (count > 0) {
+            notificationCount.style.display = 'inline-block';
+            notificationCount.textContent = count;
+        } else {
+            notificationCount.style.display = 'none';
+        }
+    }
+    
+    var socket = io.connect('http://' + document.domain + ':' + location.port);
+    
+    socket.on('notification_transmitted', function(data) {
+        updateNotificationCount(-1);
+    });
+
+    document.getElementById('notification-icon').addEventListener('click', function(e) {
+        e.preventDefault();
+        loadAndDisplayNotifications();
+        var modal = new bootstrap.Modal(document.getElementById('notificationsModal'));
+        modal.show();
+    });
+
+    document.getElementById('notificationsModal').addEventListener('hidden.bs.modal', function() {
+    });
+
+    var socket = io.connect('http://' + document.domain + ':' + location.port);
+    
+    socket.on('new_notification', function(data) {
+        const notificationCount = document.getElementById('notification-count');
+        notificationCount.style.display = 'inline-block';
+        notificationCount.textContent = parseInt(notificationCount.textContent || '0') + 1;
+    });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.modal').forEach(function(modal) {
+            modal.addEventListener('hidden.bs.modal', function () {
+                const backdrop = document.querySelector('.modal-backdrop');
+                if (backdrop) backdrop.remove();
+                document.body.classList.remove('modal-open');
+                document.body.style = '';
+            });
+        });
+    });
+
+
+document.addEventListener('click', function (event) {
+    if (event.target.classList.contains('transmit-btn')) {
+        const notificationId = event.target.getAttribute('data-notification-id'); 
+
+        fetch('/transmit_notification', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ notification_id: notificationId })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.liaison) {
+
+                document.querySelector(`tr[data-id="${notificationId}"]`).remove();
+                updateNotificationCount(-1);
+            } else {
+                alert('Erreur: ' + data.message);
+            }
+        })
+        .catch(error => {
+            alert('Erreur lors de la transmission: erreur' + error.message);
+        });
+    }
+});
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.btn-follow').forEach(button => {
+            button.addEventListener('click', function() {
+                const faisabilite = this.getAttribute('data-faisabilite');
+                const modalBody = document.getElementById('faisabiliteeModalBody');
+                
+                let message = "";
+                if (faisabilite === 'none' || !faisabilite) {
+                    message = "Le technicien n'a pas encore validé la faisabilité de cette liaison.";
+                } else if (faisabilite === 'validé') {
+                    message = "La faisabilité de cette liaison a été validée par le service technique.";
+                } else if (faisabilite === 'refusé') {
+                    message = "La faisabilité de cette liaison a été refusée par le service technique.";
+                }
+                
+                modalBody.innerHTML = `
+                    <div class="alert ${faisabilite === 'validé' ? 'alert-success' : 
+                                      faisabilite === 'refusé' ? 'alert-danger' : 'alert-info'}">
+                        <i class="fas ${faisabilite === 'validé' ? 'fa-check-circle' : 
+                                      faisabilite === 'refusé' ? 'fa-times-circle' : 'fa-info-circle'} me-2"></i>
+                        ${message}
+                    </div>
+                `;
+                
+                const modal = new bootstrap.Modal(document.getElementById('faisabiliteeModal'));
+                modal.show();
+            });
+        });
+    });
+</script>
+
+    </body>
+   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+</html>
+ 

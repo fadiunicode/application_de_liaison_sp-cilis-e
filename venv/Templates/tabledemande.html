@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Mes Demandes - Algérie Télécom</title>
+  <meta name="description" content="Consultez vos demandes de liaison avec Algérie Télécom">
+  <meta name="keywords" content="Algérie Télécom, demande, liaison, client">
+
+  <!-- Favicons -->
+  <link href="static/assets/img/favicon.png" rel="icon">
+  <link href="static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    /* Modern Glassmorphism Design */
+    body {
+      font-family: 'Nunito', 'Roboto', Arial, sans-serif;
+      background: linear-gradient(135deg, #2c3e50 0%, #4a90e2 100%);
+      min-height: 100vh;
+      margin: 0;
+      color: #f0f4f8;
+      user-select: none;
+      overflow-x: hidden;
+      background-attachment: fixed;
+    }
+
+    /* Header */
+    header {
+      background: rgba(44, 62, 80, 0.93);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.18);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-at {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+      margin-right: 15px;
+    }
+
+    .logo-at:hover {
+      transform: translateX(-5px);
+    }
+
+    .sitename-glassled {
+      font-family: 'Nunito', 'Roboto', Arial, sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 
+        0 0 8px rgba(74, 144, 226, 0.8),
+        0 0 15px rgba(74, 144, 226, 0.5),
+        0 0 20px rgba(74, 144, 226, 0.3),
+        0 2px 6px rgba(0, 0, 0, 0.3);
+      user-select: none;
+      transition: text-shadow 0.3s;
+      line-height: 1.1;
+    }
+
+    .sitename-glassled:hover {
+      text-shadow: 
+        0 0 10px rgba(74, 144, 226, 0.9),
+        0 0 20px rgba(74, 144, 226, 0.6),
+        0 0 30px rgba(74, 144, 226, 0.4),
+        0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: #dbe9f4;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 1.08rem;
+      position: relative;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #ffffff;
+      text-shadow: 0 0 8px #4a90e2;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #4a90e2;
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    .nav-icon {
+      font-size: 1.3rem;
+      vertical-align: middle;
+      color: inherit;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+
+    nav a:hover .nav-icon,
+    nav a.active .nav-icon {
+      color: #fff;
+      text-shadow: 0 0 16px #4a90e2;
+    }
+
+    .logout-btn {
+      background: rgba(74, 144, 226, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 8px 20px;
+      transition: all 0.3s;
+      font-weight: 600;
+      font-size: 0.97rem;
+      color: #fff;
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .logout-btn:hover {
+      background: rgba(74, 144, 226, 0.5);
+      box-shadow: 0 0 12px #4a90e2;
+      border-color: #4a90e2;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 992px) {
+      .sitename-glassled {
+        font-size: 1.5rem;
+      }
+      
+      nav {
+        gap: 1rem;
+      }
+      
+      nav a {
+        font-size: 0.95rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header .container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .logo-container {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    /* Main Content */
+    main.main {
+      padding: 2rem 1rem;
+    }
+
+    .content {
+      max-width: 1400px;
+      margin: 2rem auto 4rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.22);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #eaf6ff;
+    }
+
+    .content h2 {
+      font-weight: 800;
+      font-size: 2.1rem;
+      text-align: center;
+      margin-bottom: 2.3rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      letter-spacing: 0.04em;
+      color: #fff;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .content h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #4a90e2, #2c3e50);
+      border-radius: 2px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: 18px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      background: rgba(44, 62, 80, 0.13);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 1.2rem;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+
+    table.custom-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 0.7rem;
+      color: #eaf6ff;
+      font-weight: 500;
+      font-size: 1rem;
+      table-layout: auto;
+      margin: 0;
+      background: transparent;
+      user-select: none;
+      cursor: default;
+    }
+
+    table.custom-table thead tr th {
+      background: rgba(44, 62, 80, 0.92);
+      color: #a8c0ff;
+      padding: 14px 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      border-radius: 12px 12px 0 0;
+      border: none;
+      text-align: center;
+      text-transform: capitalize;
+      user-select: none;
+    }
+
+    table.custom-table tbody tr {
+      background: linear-gradient(90deg, rgba(74, 144, 226, 0.18) 0%, rgba(44, 62, 80, 0.19) 100%);
+      border-radius: 14px;
+      transition: background 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 16px rgba(44, 62, 80, 0.11);
+      cursor: default;
+    }
+
+    table.custom-table tbody tr:hover {
+      background: linear-gradient(90deg, rgba(74, 144, 226, 0.38) 0%, rgba(44, 62, 80, 0.28) 100%);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(74, 144, 226, 0.18);
+    }
+
+    table.custom-table tbody td {
+      padding: 13px 10px;
+      border: none;
+      color: #eaf6ff;
+      vertical-align: middle;
+      font-size: 1rem;
+      text-align: center;
+      background: transparent;
+      user-select: none;
+    }
+
+    /* Status Indicators */
+    .status-indicator {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(108, 117, 125, 0.25);
+      border: 1px solid rgba(108, 117, 125, 0.5);
+      color: #e2e3e5;
+    }
+    
+    .status-pending {
+      background: rgba(255, 193, 7, 0.25);
+      border: 1px solid rgba(255, 193, 7, 0.5);
+      color: #fff3cd;
+    }
+    
+    .status-approved {
+      background: rgba(40, 167, 69, 0.25);
+      border: 1px solid rgba(40, 167, 69, 0.5);
+      color: #d4edda;
+    }
+    
+    .status-rejected {
+      background: rgba(220, 53, 69, 0.25);
+      border: 1px solid rgba(220, 53, 69, 0.5);
+      color: #f8d7da;
+    }
+
+    /* Buttons */
+    .btn {
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    
+    .btn-sm {
+      padding: 0.35rem 0.8rem;
+      font-size: 0.85rem;
+    }
+    
+    .btn-primary {
+      background: rgba(74, 144, 226, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 10px rgba(74, 144, 226, 0.28);
+      color: #fff;
+    }
+    
+    .btn-primary:hover {
+      background: rgba(74, 144, 226, 0.9);
+      box-shadow: 0 6px 14px rgba(74, 144, 226, 0.38);
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    .btn-outline-light {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+    
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Footer */
+    footer.footer {
+      background: rgba(44, 62, 80, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3rem 0 2rem;
+      color: #dbe9f4;
+      margin-top: 3rem;
+    }
+    
+    .footer-top {
+      padding-bottom: 2rem;
+    }
+    
+    .footer h4 {
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+    
+    .footer h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: #4a90e2;
+      border-radius: 2px;
+    }
+    
+    .footer p {
+      opacity: 0.8;
+    }
+    
+    .footer ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .footer ul li {
+      margin-bottom: 0.8rem;
+    }
+    
+    .footer ul li a {
+      color: #dbe9f4;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: block;
+    }
+    
+    .footer ul li a:hover {
+      color: #fff;
+      transform: translateX(5px);
+    }
+    
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      margin-right: 0.5rem;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background: #4a90e2;
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    
+    .copyright strong {
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .content {
+        padding: 1.5rem;
+      }
+      
+      .content h2 {
+        font-size: 1.8rem;
+      }
+      
+      table.custom-table thead tr th,
+      table.custom-table tbody td {
+        font-size: 0.95rem;
+        padding: 10px 8px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .content {
+        padding: 1rem;
+      }
+      
+      .content h2 {
+        font-size: 1.6rem;
+      }
+      
+      .table-responsive {
+        padding: 0.8rem;
+      }
+      
+      table.custom-table thead {
+        display: none;
+      }
+      
+      table.custom-table tbody tr {
+        display: block;
+        margin-bottom: 1.5rem;
+        border-radius: 14px;
+      }
+      
+      table.custom-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        text-align: right;
+        padding: 0.75rem;
+      }
+      
+      table.custom-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-right: 1rem;
+        color: #a8c0ff;
+        flex: 1;
+        text-align: left;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .content {
+        padding: 1rem 0.5rem;
+      }
+      
+      .content h2 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header>
+    <div class="container">
+      <div class="logo-container">
+        <img src="{{ url_for('static', filename='assets/images1/logo-at.png') }}" 
+             alt="Logo Algérie Télécom" 
+             class="logo-at">
+        <span class="sitename-glassled">Algérie Télécom</span>
+      </div>
+      <nav>
+        <a href="{{ url_for('about') }}" class="active">
+          <i class="bi bi-house-door-fill nav-icon"></i> Accueil
+        </a>
+        
+        <a href="{{ url_for('logout') }}" class="logout-btn">
+          <i class="bi bi-box-arrow-right"></i> Déconnexion
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="content">
+        <div class="container">
+            <h2 class="mb-4">Mes Demandes</h2>
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-light">
+                  <i class="bi bi-funnel"></i> Filtrer
+                </button>
+                <button class="btn btn-outline-light">
+                  <i class="bi bi-sort-down"></i> Trier
+                </button>
+              </div>
+             <a href="{{ url_for('nvdemande') }}">
+  <button class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> Nouvelle Demande
+  </button>
+</a>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table custom-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Extrémité A</th>
+                            <th scope="col">Extrémité B</th>
+                            <th scope="col">Institution</th>
+                            <th scope="col">SIRET</th>
+                            <th scope="col">Type de Liaison</th>
+                            <th scope="col">Temporaire</th>
+                            <th scope="col">Redondance</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="ID">AT-001</td>
+                            <td data-label="Extrémité A">Bureau Principal</td>
+                            <td data-label="Extrémité B">Centre de données</td>
+                            <td data-label="Institution">Ministère des Finances</td>
+                            <td data-label="SIRET">12345678901234</td>
+                            <td data-label="Type de Liaison">Fibre optique</td>
+                            <td data-label="Temporaire">Non</td>
+                            <td data-label="Redondance">Oui</td>
+                            <td data-label="Date">03/07/2024</td>
+                            <td data-label="Statut"><span class="status-indicator status-approved">Approuvé</span></td>
+                            <td data-label="Actions">
+                              <button class="btn btn-sm btn-outline-light">
+                                <i class="bi bi-eye"></i> Voir
+                              </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="ID">AT-002</td>
+                            <td data-label="Extrémité A">Siège Social</td>
+                            <td data-label="Extrémité B">Agence Régionale</td>
+                            <td data-label="Institution">Banque Nationale</td>
+                            <td data-label="SIRET">56789012345678</td>
+                            <td data-label="Type de Liaison">Liaison spécialisée</td>
+                            <td data-label="Temporaire">Non</td>
+                            <td data-label="Redondance">Non</td>
+                            <td data-label="Date">02/07/2024</td>
+                            <td data-label="Statut"><span class="status-indicator status-pending">En attente</span></td>
+                            <td data-label="Actions">
+                              <button class="btn btn-sm btn-outline-light">
+                                <i class="bi bi-pencil"></i> Modifier
+                              </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="ID">AT-003</td>
+                            <td data-label="Extrémité A">Centre Hospitalier</td>
+                            <td data-label="Extrémité B">Laboratoire Central</td>
+                            <td data-label="Institution">Santé Publique</td>
+                            <td data-label="SIRET">90123456789012</td>
+                            <td data-label="Type de Liaison">VPN sécurisé</td>
+                            <td data-label="Temporaire">Oui</td>
+                            <td data-label="Redondance">Oui</td>
+                            <td data-label="Date">01/07/2024</td>
+                            <td data-label="Statut"><span class="status-indicator status-rejected">Rejeté</span></td>
+                            <td data-label="Actions">
+                              <button class="btn btn-sm btn-outline-light">
+                                <i class="bi bi-trash"></i> Supprimer
+                              </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="ID">AT-004</td>
+                            <td data-label="Extrémité A">Université Alger</td>
+                            <td data-label="Extrémité B">Bibliothèque Nationale</td>
+                            <td data-label="Institution">Éducation Nationale</td>
+                            <td data-label="SIRET">34567890123456</td>
+                            <td data-label="Type de Liaison">Liaison dédiée</td>
+                            <td data-label="Temporaire">Non</td>
+                            <td data-label="Redondance">Oui</td>
+                            <td data-label="Date">30/06/2024</td>
+                            <td data-label="Statut"><span class="status-indicator status-approved">Approuvé</span></td>
+                            <td data-label="Actions">
+                              <button class="btn btn-sm btn-outline-light">
+                                <i class="bi bi-eye"></i> Voir
+                              </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="ID">AT-005</td>
+                            <td data-label="Extrémité A">Aéroport International</td>
+                            <td data-label="Extrémité B">Tour de Contrôle</td>
+                            <td data-label="Institution">Aviation Civile</td>
+                            <td data-label="SIRET">78901234567890</td>
+                            <td data-label="Type de Liaison">Fibre optique</td>
+                            <td data-label="Temporaire">Non</td>
+                            <td data-label="Redondance">Oui</td>
+                            <td data-label="Date">29/06/2024</td>
+                            <td data-label="Statut"><span class="status-indicator status-pending">En attente</span></td>
+                            <td data-label="Actions">
+                              <button class="btn btn-sm btn-outline-light">
+                                <i class="bi bi-pencil"></i> Modifier
+                              </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <div class="text-muted">Affichage de 1 à 5 sur 12 demandes</div>
+              <nav>
+                <ul class="pagination">
+                  <li class="page-item disabled"><a class="page-link" href="#">Précédent</a></li>
+                  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                  <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
+                </ul>
+              </nav>
+            </div>
+        </div>
+    </div>
+</main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="{{ url_for('about') }}" class="logo d-flex align-items-center mb-3">
+            <span class="sitename-glassled">Algérie Télécom</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p><i class="bi bi-geo-alt me-2"></i> 123 Rue Didouche Mourad, Alger, Algérie</p>
+            <p><i class="bi bi-telephone me-2"></i> +213 21 00 00 00</p>
+            <p><i class="bi bi-envelope me-2"></i> contact@algerie-telecom.dz</p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liens utiles</h4>
+          <ul>
+            <li><a href="{{ url_for('about') }}">Accueil</a></li>
+            <li><a href="#">À propos</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Conditions d'utilisation</a></li>
+            <li><a href="#">Politique de confidentialité</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Nos Services</h4>
+          <ul>
+            <li><a href="#">Liaisons spécialisées</a></li>
+            <li><a href="#">Internet haut débit</a></li>
+            <li><a href="#">Téléphonie</a></li>
+            <li><a href="#">Solutions Cloud</a></li>
+            <li><a href="#">Services aux entreprises</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Abonnez-vous à notre newsletter pour recevoir les dernières actualités et offres.</p>
+          <form action="#" method="post" class="php-email-form">
+            <div class="newsletter-form d-flex">
+              <input type="email" name="email" class="form-control me-2" placeholder="Votre email">
+              <button type="submit" class="btn btn-primary">S'abonner</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>&copy; <span>Copyright</span> <strong class="px-1">Algérie Télécom</strong> <span>Tous droits réservés</span></p>
+    </div>
+  </footer>
+
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    let timeout;
+    
+    function startSessionTimer() {
+      timeout = setTimeout(() => {
+        alert("Votre session a expiré. Vous allez être redirigé vers la page de connexion.");
+        window.location.href = "{{ url_for('logout') }}";
+      }, 600000);
+    }
+    
+    function resetSessionTimer() {
+      clearTimeout(timeout);
+      startSessionTimer();
+    }
+    
+    startSessionTimer();
+    
+    document.addEventListener("mousemove", resetSessionTimer);
+    document.addEventListener("keydown", resetSessionTimer);
+    document.addEventListener("click", resetSessionTimer);
+    document.addEventListener("scroll", resetSessionTimer);
+    
+    setInterval(() => {
+      fetch('/check_session')
+        .then(response => {
+          if (response.status === 401) {
+            alert("Votre session a expiré. Vous allez être redirigé.");
+            window.location.href = "{{ url_for('logout') }}";
+          }
+        });
+    }, 300000); 
+  </script>
+</body>
+</html>

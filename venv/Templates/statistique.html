@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Tableau de Bord - Algérie Télécom</title>
+
+  <!-- Favicons -->
+  <link href="{{ url_for('static', filename='assets/img/favicon.png') }}" rel="icon" />
+  <link href="{{ url_for('static', filename='assets/img/apple-touch-icon.png') }}" rel="apple-touch-icon" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap CSS -->
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" />
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet" />
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Palette : bleu clair (#4A90E2), bleu foncé (#2C3E50), gris clair (#E5E7EB), blanc (#FFFFFF) */
+
+    body {
+      font-family: 'Nunito', 'Roboto', Arial, sans-serif;
+      background: linear-gradient(135deg, #2c3e50 0%, #4a90e2 100%);
+      min-height: 100vh;
+      margin: 0;
+      color: #f0f4f8;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      background: rgba(44, 62, 80, 0.93);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.18);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    header .logo-container {
+      display: flex;
+      align-items: center;
+      margin-left: 0;
+    }
+
+    .logo-at {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-at:hover {
+      transform: translateX(-5px);
+    }
+
+    .sitename-glassled {
+      font-family: 'Nunito', 'Roboto', Arial, sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 
+        0 0 8px rgba(74, 144, 226, 0.8),
+        0 0 15px rgba(74, 144, 226, 0.5),
+        0 0 20px rgba(74, 144, 226, 0.3),
+        0 2px 6px rgba(0, 0, 0, 0.3);
+      user-select: none;
+      transition: text-shadow 0.3s;
+      line-height: 1.1;
+      padding-left: 0.2rem;
+      margin-left: 15px;
+    }
+
+    .sitename-glassled:hover {
+      text-shadow: 
+        0 0 10px rgba(74, 144, 226, 0.9),
+        0 0 20px rgba(74, 144, 226, 0.6),
+        0 0 30px rgba(74, 144, 226, 0.4),
+        0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    nav {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      color: #dbe9f4;
+      margin-left: 1.7rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 1.08rem;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #ffffff;
+      text-shadow: 0 0 8px #4a90e2;
+    }
+
+    .nav-icon {
+      font-size: 1.8rem;
+      vertical-align: middle;
+      color: inherit;
+      transition: color 0.2s, text-shadow 0.2s;
+      filter: drop-shadow(0 0 8px #4a90e2);
+    }
+
+    nav a:hover .nav-icon,
+    nav a.active .nav-icon {
+      color: #fff;
+      filter: drop-shadow(0 0 16px #4a90e2);
+    }
+
+    nav .btn-outline-primary {
+      border-color: #4a90e2;
+      color: #4a90e2;
+      transition: all 0.3s;
+      font-weight: 600;
+      font-size: 0.97rem;
+      margin-left: 1.7rem;
+    }
+
+    nav .btn-outline-primary:hover {
+      background-color: #4a90e2;
+      color: #fff;
+      box-shadow: 0 0 12px #4a90e2;
+      border-color: #4a90e2;
+    }
+
+    /* Main */
+    main.container {
+      max-width: 1400px;
+      margin: 3rem auto 5rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.22);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #eaf6ff;
+    }
+
+    main h2 {
+      font-weight: 800;
+      font-size: 2.3rem;
+      text-align: center;
+      margin-bottom: 2.3rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      letter-spacing: 0.04em;
+    }
+
+    /* Stats Cards */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: rgba(44, 62, 80, 0.35);
+      border-radius: 18px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .stat-card.creation {
+      border-top: 5px solid #4CAF50;
+    }
+
+    .stat-card.modification {
+      border-top: 5px solid #FFC107;
+    }
+
+    .stat-card.resiliation {
+      border-top: 5px solid #F44336;
+    }
+
+    .stat-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #dbe9f4;
+    }
+
+    .stat-value {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    /* Charts Section */
+    .charts-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .chart-container {
+      background: rgba(44, 62, 80, 0.35);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .chart-title {
+      font-size: 1.3rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #dbe9f4;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 300px !important;
+    }
+
+    /* Type de liaison table */
+    .types-table-container {
+      background: rgba(44, 62, 80, 0.35);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      margin-bottom: 3rem;
+    }
+
+    .table-title {
+      font-size: 1.3rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #dbe9f4;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: 12px;
+    }
+
+    table.custom-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 0.7rem;
+      color: #eaf6ff;
+      font-weight: 500;
+      font-size: 1rem;
+      background: transparent;
+    }
+
+    table.custom-table thead tr th {
+      background: rgba(44, 62, 80, 0.92);
+      color: #a8c0ff;
+      padding: 14px 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      border-radius: 12px 12px 0 0;
+      border: none;
+      text-align: left;
+      user-select: none;
+    }
+
+    table.custom-table tbody tr {
+      background: linear-gradient(90deg, rgba(74, 144, 226, 0.18) 0%, rgba(44, 62, 80, 0.19) 100%);
+      border-radius: 14px;
+      transition: background 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 16px rgba(44, 62, 80, 0.11);
+    }
+
+    table.custom-table tbody tr:hover {
+      background: linear-gradient(90deg, rgba(74, 144, 226, 0.38) 0%, rgba(44, 62, 80, 0.28) 100%);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(74, 144, 226, 0.18);
+    }
+
+    table.custom-table tbody td {
+      padding: 13px 15px;
+      border: none;
+      color: #eaf6ff;
+      vertical-align: middle;
+      font-size: 1rem;
+      text-align: left;
+      background: transparent;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .charts-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .chart-container {
+        min-height: 350px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header .container {
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 20px;
+      }
+
+      .sitename-glassled {
+        font-size: 1.8rem;
+      }
+
+      .logo-at {
+        width: 80px;
+        height: 80px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      nav a {
+        font-size: 1rem;
+        margin-left: 1rem;
+      }
+
+      .nav-icon {
+        font-size: 1.4rem;
+      }
+      
+      main.container {
+        padding: 1.5rem;
+      }
+      
+      .stats-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .chart-container {
+        padding: 1rem;
+      }
+      
+      .stat-value {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="logo-container">
+        <img src="{{ url_for('static', filename='assets/images1/logo-at.png') }}"
+             alt="Logo Algérie Télécom"
+             class="logo-at">
+        <span class="sitename-glassled">Algérie Télécom</span>
+      </div>
+      
+    </div>
+  </header>
+  
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show mt-3 mx-3" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  
+  <main class="container">
+    <h2>Tableau de Bord Statistique</h2>
+    
+    <div class="stats-container">
+      <div class="stat-card creation">
+        <div class="stat-title">Demandes de Création</div>
+        <div class="stat-value">{{ total_creations }}</div>
+        <div>Liaisons créées</div>
+      </div>
+      
+      <div class="stat-card modification">
+        <div class="stat-title">Demandes de Modification</div>
+        <div class="stat-value">{{ total_modifications }}</div>
+        <div>Liaisons modifiées</div>
+      </div>
+      
+      <div class="stat-card resiliation">
+        <div class="stat-title">Demandes de Résiliation</div>
+        <div class="stat-value">{{ total_resiliations }}</div>
+        <div>Liaisons résiliées</div>
+      </div>
+    </div>
+    
+    <div class="charts-row">
+      <div class="chart-container">
+        <div class="chart-title">Répartition des Demandes</div>
+        <canvas id="demandesChart"></canvas>
+      </div>
+      
+      <div class="chart-container">
+        <div class="chart-title">Évolution des Demandes (12 derniers mois)</div>
+        <canvas id="evolutionChart"></canvas>
+      </div>
+      
+      <div class="chart-container">
+        <div class="chart-title">Demandes par Année</div>
+        <canvas id="anneesChart"></canvas>
+      </div>
+      
+      <div class="chart-container">
+        <div class="chart-title">Évolution des Résiliations (12 derniers mois)</div>
+        <canvas id="resiliationsChart"></canvas>
+      </div>
+    </div>
+    
+    <div class="types-table-container">
+      <div class="table-title">Répartition par Type de Liaison</div>
+      <div class="table-responsive">
+        <table class="table custom-table">
+          <thead>
+            <tr>
+              <th>Type de Liaison</th>
+              <th>Nombre de Demandes</th>
+              <th>Pourcentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for type, count in types_liaison %}
+            <tr>
+              <td>{{ type }}</td>
+              <td>{{ count }}</td>
+              <td>{{ (count / total_creations * 100)|round(1) }}%</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const demandesData = {
+      labels: ['Créations', 'Modifications', 'Résiliations'],
+      datasets: [{
+        data: [{{ total_creations }}, {{ total_modifications }}, {{ total_resiliations }}],
+        backgroundColor: [
+          'rgba(76, 175, 80, 0.7)',
+          'rgba(255, 193, 7, 0.7)',
+          'rgba(244, 67, 54, 0.7)'
+        ],
+        borderColor: [
+          'rgba(76, 175, 80, 1)',
+          'rgba(255, 193, 7, 1)',
+          'rgba(244, 67, 54, 1)'
+        ],
+        borderWidth: 1
+      }]
+    };
+    
+    const moisLabels = [];
+    const demandesValues = [];
+    {% for mois, count in demandes_mensuelles %}
+      moisLabels.unshift("{{ mois }}");
+      demandesValues.unshift({{ count }});
+    {% endfor %}
+    
+    const evolutionData = {
+      labels: moisLabels,
+      datasets: [{
+        label: 'Demandes de création',
+        data: demandesValues,
+        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        borderWidth: 2,
+        tension: 0.3,
+        fill: true
+      }]
+    };
+    
+    const anneesLabels = [];
+    const anneesValues = [];
+    {% for annee, count in demandes_annuelles %}
+      anneesLabels.unshift("{{ annee }}");
+      anneesValues.unshift({{ count }});
+    {% endfor %}
+    
+    const anneesData = {
+      labels: anneesLabels,
+      datasets: [{
+        label: 'Demandes par année',
+        data: anneesValues,
+        backgroundColor: 'rgba(153, 102, 255, 0.2)',
+        borderColor: 'rgba(153, 102, 255, 1)',
+        borderWidth: 2,
+        tension: 0.3,
+        fill: true
+      }]
+    };
+    
+    const resiliationsValues = [];
+    {% for mois, count in resiliations_mensuelles %}
+      resiliationsValues.unshift({{ count }});
+    {% endfor %}
+    
+    const resiliationsData = {
+      labels: moisLabels,
+      datasets: [{
+        label: 'Demandes de résiliation',
+        data: resiliationsValues,
+        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+        borderColor: 'rgba(255, 99, 132, 1)',
+        borderWidth: 2,
+        tension: 0.3,
+        fill: true
+      }]
+    };
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const demandesChart = new Chart(
+        document.getElementById('demandesChart'),
+        {
+          type: 'doughnut',
+          data: demandesData,
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'right',
+                labels: {
+                  color: '#eaf6ff',
+                  font: {
+                    size: 14
+                  }
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return `${context.label}: ${context.raw}`;
+                  }
+                }
+              }
+            }
+          }
+        }
+      );
+      
+      const evolutionChart = new Chart(
+        document.getElementById('evolutionChart'),
+        {
+          type: 'line',
+          data: evolutionData,
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  color: '#eaf6ff'
+                },
+                grid: {
+                  color: 'rgba(255, 255, 255, 0.1)'
+                }
+              },
+              x: {
+                ticks: {
+                  color: '#eaf6ff'
+                },
+                grid: {
+                  color: 'rgba(255, 255, 255, 0.1)'
+                }
+              }
+            },
+            plugins: {
+              legend: {
+                labels: {
+                  color: '#eaf6ff',
+                  font: {
+                    size: 14
+                  }
+                }
+              }
+            }
+          }
+        }
+      );
+      
+      const anneesChart = new Chart(
+        document.getElementById('anneesChart'),
+        {
+          type: 'bar',
+          data: anneesData,
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  color: '#eaf6ff'
+                },
+                grid: {
+                  color: 'rgba(255, 255, 255, 0.1)'
+                }
+              },
+              x: {
+                ticks: {
+                  color: '#eaf6ff'
+                },
+                grid: {
+                  color: 'rgba(255, 255, 255, 0.1)'
+                }
+              }
+            },
+            plugins: {
+              legend: {
+                labels: {
+                  color: '#eaf6ff',
+                  font: {
+                    size: 14
+                  }
+                }
+              }
+            }
+          }
+        }
+      );
+      
+      const resiliationsChart = new Chart(
+        document.getElementById('resiliationsChart'),
+        {
+          type: 'line',
+          data: resiliationsData,
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  color: '#eaf6ff'
+                },
+                grid: {
+                  color: 'rgba(255, 255, 255, 0.1)'
+                }
+              },
+              x: {
+                ticks: {
+                  color: '#eaf6ff'
+                },
+                grid: {
+                  color: 'rgba(255, 255, 255, 0.1)'
+                }
+              }
+            },
+            plugins: {
+              legend: {
+                labels: {
+                  color: '#eaf6ff',
+                  font: {
+                    size: 14
+                  }
+                }
+              }
+            }
+          }
+        }
+      );
+    });
+    
+    setTimeout(function() {
+      document.querySelectorAll('.alert-dismissible').forEach(function(alert) {
+        alert.classList.remove('show');
+        alert.classList.add('fade');
+        setTimeout(function() {
+          alert.remove();
+        }, 500); 
+      });
+    }, 10000);
+  </script>
+
+  <script src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+</body>
+
+</html>

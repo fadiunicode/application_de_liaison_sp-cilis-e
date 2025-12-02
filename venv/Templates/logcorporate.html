@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Connexion - Algérie Télécom</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="static/assets/css2/roboto-font.css">
+    <link rel="stylesheet" href="static/assets/fonts2/line-awesome/css/line-awesome.min.css">
+
+    <link rel="stylesheet" href="static/assets/css2/style.css">
+
+    <style>
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        .alert-success {
+            color: #155724;
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+    </style>
+</head>
+<body class="form-v2">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" id="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="page-content">
+        <div class="form-v2-content">
+
+            <div class="form-left">
+                <img src="static/assets/images1/algerie1.png" alt="Image Algérie Télécom">
+            </div>
+
+            <form class="form-detail" action="{{ url_for('log') }}" method="POST" id="loginform">
+                <h2>Connexion</h2>
+
+                <div class="form-row">
+                    <label for="username">Nom d'utilisateur :</label>
+                    <input type="text" name="username" id="username" class="input-text" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="password">Mot de passe :</label>
+                    <input type="password" name="password" id="password-field" class="input-text" required>
+                    <span toggle="#password-field" class="fa fa-fw fa-eye field-icon toggle-password" style="position:absolute; right: 20px; top: 35px; cursor:pointer;"></span>
+                </div>
+
+                <div class="form-checkbox">
+                    <label class="container">
+                        <p><input type="checkbox" checked> Se souvenir de moi</p>
+                        <span class="checkmark"></span>
+                    </label>
+                    <p style="margin-top: 10px;"><a href="#" class="text">Mot de passe oublié ?</a></p>
+                </div>
+
+                <div class="form-row-last">
+                    <input type="submit" class="register" value="Se connecter">
+                </div>
+
+               
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).on('click', '.toggle-password', function () {
+            var input = $($(this).attr("toggle"));
+            var type = input.attr("type") === "password" ? "text" : "password";
+            input.attr("type", type);
+            $(this).toggleClass("fa-eye fa-eye-slash");
+        });
+
+        setTimeout(function () {
+            $('#flash-message').fadeOut('slow', function () {
+                $(this).remove();
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

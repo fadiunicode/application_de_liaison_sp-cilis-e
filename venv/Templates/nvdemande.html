@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Nouvelle Demande de Liaison</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+	
+	.form-control,
+.form-select {
+  border-radius: 12px;
+  padding: 10px 15px;
+  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1); /* effet verre */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+
+/* Survol des inputs : fond blanc et texte noir */
+.form-control:hover,
+.form-select:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000000;
+}
+
+/* Lorsque l'utilisateur clique pour écrire (focus) */
+.form-control:focus,
+.form-select:focus {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000000;
+  border-color: #0d6efd;
+  box-shadow: 0 0 8px rgba(13, 110, 253, 0.3);
+  outline: none;
+}
+
+.logo-container {
+  position: absolute; /* Positionnement absolu */
+  top: 10px; /* Distance du haut */
+  right: 10px; /* Distance de la droite */
+  z-index: 1000; /* Assurez-vous que le logo est au-dessus des autres éléments */
+}
+
+.logo-container img {
+  width: 350px; /* Ajustez la largeur du logo */
+  height: auto; /* Conservez les proportions */
+}
+.logo-containerr {
+    text-align: center; /* Centre le contenu horizontalement */
+    margin-bottom: 20px; /* Ajoute un espace sous le logo */
+}
+
+.logo-containerr img {
+    width: 150px; /* Ajustez la largeur du logo */
+    height: auto; /* Conservez les proportions */
+}
+
+
+    body {
+      background: url("{{ url_for('static', filename='assets/images1/Logotelecm.png') }}") no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', sans-serif;
+    }
+   .form-section {
+  max-width: 700px;
+  margin: 50px auto;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 15px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+    .form-section h1 {
+      font-weight: 600;
+      margin-bottom: 30px;
+      color:rgb(234, 237, 241);
+    }
+    .form-label {
+      font-weight: 600;
+      color:white;
+    }
+    .submit-btn {
+  background-color:rgb(158, 197, 255);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 25px;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #084298;
+  transform: scale(1.02);
+}
+    .svg-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .svg-container img {
+      max-width: 150px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container form-section">
+    <div class="logo-containerr">
+  <img src="{{ url_for('static', filename='assets/images1/logo-at.png') }}" alt="Logo Algérie Télécom">
+</div>
+    <h1 class="text-center">Demande de Liaison Spécialisée</h1>
+    <form method="POST" action="{{ url_for('nvdemande') }}">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Nom</label>
+          <input type="text" name="nom" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Téléphone</label>
+          <input type="tel" name="telephone" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Adresse</label>
+          <input type="text" name="adresse" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Extrémité A</label>
+          <input type="text" name="extremite_a" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Extrémité B</label>
+          <input type="text" name="extremite_b" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Institution</label>
+          <input type="text" name="institution" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">SIRET</label>
+          <input type="text" name="siret" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Type de Liaison</label>
+          <select name="type_liaison" class="form-select" required>
+            <option value="" disabled selected>Choisissez une option</option>
+            <option>Liaison alarme</option>
+            <option>Liaison hotline</option>
+            <option>Liaison Isp</option>
+            <option>Liaison FTTH</option>
+            <option>Liaison 4gtle</option>
+            <option>Liaison Mixte</option>
+            <option>Liaison International</option>
+            <option>Liaison backbone djaweb</option>
+            <option>Liaison téléphonique et télégraphique</option>
+            <option>Liaison point à point</option>
+            <option>Liaison RMS VPN</option>
+            <option>Liaison RMS internet</option>
+            <option>Liaison FH</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Temporaire</label>
+          <select name="temporaire" class="form-select" required>
+            <option value="" disabled selected>Choisissez une option</option>
+            <option>Oui</option>
+            <option>Non</option>
+          </select>
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Redondance</label>
+          <input type="text" name="redondance" class="form-control">
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="submit" class="submit-btn">Envoyer la demande</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+  <script>
+    const socket = io('http://localhost:5000');
+    document.querySelector('form').addEventListener('submit', function() {
+      console.log("Formulaire soumis, notification sera envoyée par le serveur");
+    });
+  </script>
+</body>
+</html>

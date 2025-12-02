@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscription - Algérie Télécom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0a1522;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Bouquet de fibres amélioré */
+    #bouquet {
+      position: fixed;
+      bottom: -10%;
+      left: -10%;
+      width: 120%;
+      height: 120%;
+      pointer-events: none;
+      z-index: 0;
+      transform: rotate(0deg);
+      transform-origin: bottom left;
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    .fiber {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(0, 242, 254, 0.8), rgba(79, 172, 254, 0.8), transparent);
+      border-radius: 2px;
+      transform-origin: bottom left;
+      filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.7));
+      animation: sway 6s ease-in-out infinite alternate;
+      opacity: 0.7;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.05) rotate(1deg); }
+    }
+
+    @keyframes sway {
+      0% { transform: rotate(30deg) scaleY(0.95); }
+      100% { transform: rotate(60deg) scaleY(1.05); }
+    }
+
+    .login-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 450px;
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .login-box img.logo {
+      max-width: 100px;
+      margin-bottom: 15px;
+    }
+
+    .login-box h2 {
+      margin-bottom: 25px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+    }
+
+    .form-group input::placeholder {
+      color: #bbb;
+    }
+
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .checkbox-container input {
+      margin-right: 10px;
+      width: auto;
+    }
+
+    .checkbox-container label {
+      font-size: 13px;
+      color: #ddd;
+      line-height: 1.4;
+    }
+
+    .checkbox-container a {
+      color: #4facfe;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .checkbox-container a:hover {
+      color: #00f2fe;
+      text-decoration: underline;
+    }
+
+    button.register-btn {
+      width: 100%;
+      background: linear-gradient(to right, #00f2fe, #4facfe);
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+    }
+
+    button.register-btn:hover {
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+    }
+
+    .login-link {
+      font-size: 14px;
+      color: #ccc;
+      margin-top: 10px;
+    }
+
+    .login-link a {
+      color: #4facfe;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .login-link a:hover {
+      color: #00f2fe;
+      text-decoration: underline;
+    }
+
+    .flash-message {
+      background: rgba(255, 0, 0, 0.1);
+      color: #ffcccc;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: center;
+      border: 1px solid rgba(255, 100, 100, 0.2);
+    }
+    
+    .success-message {
+      background: rgba(0, 200, 0, 0.1);
+      color: #ccffcc;
+      border: 1px solid rgba(100, 255, 100, 0.2);
+    }
+    
+    .error {
+      color: #ff6b6b;
+      font-size: 13px;
+      margin-top: 5px;
+      display: block;
+    }
+    
+    .powered-by {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #777;
+    }
+    
+    .powered-by img {
+      height: 18px;
+      vertical-align: middle;
+      margin-left: 5px;
+      filter: brightness(0.8);
+    }
+  </style>
+</head>
+<body>
+  <div id="bouquet"></div>
+
+  <div class="login-box">
+    <img src="static\assets\images1\logo-at.png">
+    <h2>Créer un compte</h2>
+    
+    <div id="flash-message" class="flash-message" style="display: none;">
+      Message de notification
+    </div>
+
+    <form id="registration-form">
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="confirm-password">Confirmez le mot de passe</label>
+        <input type="password" id="confirm-password" name="confirm_password" placeholder="••••••••" required>
+      </div>
+      
+      <div class="checkbox-container">
+        <input type="checkbox" id="agree" name="agree" required>
+        <label for="agree">J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de confidentialité</a>.</label>
+      </div>
+      
+      <button type="submit" class="register-btn">S'inscrire</button>
+      
+      <div class="login-link">
+        Vous avez déjà un compte? <a href="log">Connectez-vous</a>
+      </div>
+    </form>
+    
+    <div class="powered-by">
+      Service fourni par Algérie Télécom <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Algeria.svg/1200px-Flag_of_Algeria.svg.png" alt="Drapeau Algérien">
+    </div>
+  </div>
+
+  <script>
+    const bouquet = document.getElementById('bouquet');
+    const total = 25; 
+
+    for (let i = 0; i < total; i++) {
+      const fiber = document.createElement('div');
+      fiber.classList.add('fiber');
+      
+      const height = 80 + Math.random() * 70;
+      fiber.style.height = `${height}vh`;
+      
+      const baseAngle = 30;
+      const angleVariation = 30;
+      const angle = baseAngle + (i / total) * angleVariation;
+      
+      const leftPos = Math.random() * 20;
+      const bottomPos = Math.random() * 10;
+      
+      fiber.style.left = `${leftPos}%`;
+      fiber.style.bottom = `${bottomPos}%`;
+      fiber.style.transformOrigin = 'bottom left';
+      fiber.style.transform = `rotate(${angle}deg)`;
+      
+      const delay = Math.random() * 5;
+      const duration = 5 + Math.random() * 3;
+      fiber.style.animationDelay = `${delay}s`;
+      fiber.style.animationDuration = `${duration}s`;
+      
+      fiber.style.opacity = 0.5 + Math.random() * 0.5;
+      fiber.style.width = `${1 + Math.random() * 3}px`;
+      
+      bouquet.appendChild(fiber);
+    }
+
+    $(document).ready(function() {
+      $("#registration-form").validate({
+        rules: {
+          email: {
+            required: true,
+            email: true
+          },
+          password: {
+            required: true,
+            minlength: 6
+          },
+          confirm_password: {
+            required: true,
+            equalTo: "#password"
+          },
+          agree: "required"
+        },
+        messages: {
+          email: {
+            required: "Veuillez entrer votre adresse email",
+            email: "Adresse email invalide"
+          },
+          password: {
+            required: "Veuillez créer un mot de passe",
+            minlength: "Le mot de passe doit contenir au moins 6 caractères"
+          },
+          confirm_password: {
+            required: "Veuillez confirmer votre mot de passe",
+            equalTo: "Les mots de passe ne correspondent pas"
+          },
+          agree: "Vous devez accepter les conditions"
+        },
+        errorPlacement: function(error, element) {
+          if (element.attr("name") === "agree") {
+            error.insertAfter(element.closest('.checkbox-container'));
+          } else {
+            error.insertAfter(element);
+          }
+        },
+        submitHandler: function(form) {
+          showFlashMessage("Votre compte a été créé avec succès! Vous pouvez maintenant vous connecter.", "success");
+          
+          setTimeout(function() {
+            form.reset();
+          }, 2000);
+          
+          return false;
+        }
+      });
+      
+      setTimeout(function() {
+        showFlashMessage("Bienvenue! Veuillez créer votre compte pour continuer.", "info");
+      }, 1000);
+    });
+    
+    function showFlashMessage(message, type) {
+      const flash = document.getElementById('flash-message');
+      flash.textContent = message;
+      flash.style.display = 'block';
+      
+      flash.classList.remove('success-message');
+      if (type === 'success') {
+        flash.classList.add('success-message');
+      }
+      
+      setTimeout(function() {
+        flash.style.display = 'none';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

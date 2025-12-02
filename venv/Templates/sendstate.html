@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Dashboard - SB Admin</title>
+        <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="static/assets/css6/styles.css" rel="stylesheet" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <style>
+            :root {
+                --primary-gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+                --sidebar-gradient: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+                --hover-gradient: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            }
+            
+            .navbar {
+                background: var(--primary-gradient) !important;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            
+            .sb-sidenav-dark {
+                background: var(--sidebar-gradient) !important;
+            }
+            
+            .sb-sidenav-dark .sb-sidenav-menu .nav-link {
+                color: rgba(255, 255, 255, 0.9);
+                transition: all 0.3s ease;
+            }
+            
+            .sb-sidenav-dark .sb-sidenav-menu .nav-link:hover {
+                color: white;
+                background: rgba(255, 255, 255, 0.1);
+                transform: translateX(5px);
+            }
+            
+            .sb-sidenav-dark .sb-sidenav-menu .nav-link .sb-nav-link-icon {
+                color: rgba(255, 255, 255, 0.8);
+            }
+            
+            .btn-modern {
+                background: var(--primary-gradient);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                padding: 8px 16px;
+                transition: all 0.3s ease;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            
+            .btn-modern:hover {
+                background: var(--hover-gradient);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+                color: white;
+            }
+            
+            .table-modern {
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+                transition: background-color 0.3s ease;
+            }
+            
+            .table-modern thead {
+                background: var(--primary-gradient);
+                color: white;
+            }
+            
+            .table-modern th {
+                border: none;
+                padding: 12px 15px;
+            }
+            
+            .table-modern td {
+                padding: 12px 15px;
+                vertical-align: middle;
+                transition: background-color 0.3s ease;
+            }
+            
+            .table-modern tbody tr {
+                transition: all 0.2s ease;
+            }
+            
+            .table-modern tbody tr:hover {
+                background-color: rgba(59, 130, 246, 0.1);
+            }
+            
+            /* Dark mode styles - Version corrigée */
+            [data-bs-theme="dark"] {
+                background-color: #121212;
+                color: #ffffff;
+            }
+            
+            [data-bs-theme="dark"] main {
+                background-color: #121212;
+                color: #ffffff;
+            }
+            
+            [data-bs-theme="dark"] .container-fluid {
+                background-color: #121212;
+                color: #ffffff;
+            }
+            
+            [data-bs-theme="dark"] .table-modern {
+                background-color: #1e1e1e;
+                color: #ffffff !important;
+            }
+            
+            [data-bs-theme="dark"] .table-modern tbody tr {
+                background-color: #1e1e1e;
+                color: #ffffff !important;
+                border-bottom: 1px solid #3d3d3d;
+            }
+            
+            [data-bs-theme="dark"] .table-modern tbody tr:hover {
+                background-color: #2d2d2d;
+            }
+            
+            [data-bs-theme="dark"] .table-modern td {
+                color: #ffffff !important;
+            }
+            
+            [data-bs-theme="dark"] .card {
+                background-color: #1e1e1e;
+                color: #ffffff !important;
+                border: 1px solid #2d2d2d;
+            }
+            
+            [data-bs-theme="dark"] .card-header {
+                background-color: #1a1a1a;
+                border-bottom: 1px solid #2d2d2d;
+                color: #ffffff !important;
+            }
+            
+            [data-bs-theme="dark"] .card-body {
+                color: #ffffff !important;
+            }
+            
+            [data-bs-theme="dark"] .breadcrumb {
+                background-color: transparent;
+            }
+            
+            [data-bs-theme="dark"] .breadcrumb-item.active {
+                color: #ffffff !important;
+            }
+            
+            [data-bs-theme="dark"] h1,
+            [data-bs-theme="dark"] h2,
+            [data-bs-theme="dark"] h3,
+            [data-bs-theme="dark"] h4,
+            [data-bs-theme="dark"] h5,
+            [data-bs-theme="dark"] h6 {
+                color: #ffffff !important;
+            }
+            
+            [data-bs-theme="dark"] .text-muted {
+                color: #aaaaaa !important;
+            }
+            
+            .theme-toggle {
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            
+            .theme-toggle:hover {
+                transform: rotate(30deg);
+            }
+            
+            .card {
+                border: none;
+                border-radius: 10px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+                transition: all 0.3s ease;
+            }
+            
+            .card:hover {
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .notification-badge {
+                font-size: 0.6rem;
+                padding: 3px 6px;
+            }
+        </style>
+    </head>
+    <body class="sb-nav-fixed">
+        <nav class="sb-topnav navbar navbar-expand">
+            <a class="navbar-brand ps-3 d-flex align-items-center" href="index.html">
+                <img src="{{ url_for('static', filename='assets/images1/logo-at.png') }}" alt="Logo Algérie Télécom" width="30" height="30" class="me-2">
+                <span class="fw-bold">Technique</span>
+            </a>
+            
+            <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!" style="transform: translateX(-6px);">
+                <i class="fas fa-bars text-white"></i>
+            </button>
+            
+            <div class="ms-auto d-flex align-items-center">
+                <button id="theme-toggle" class="btn btn-link me-3 theme-toggle" title="Toggle theme">
+                    <i class="fas fa-moon fa-lg text-white"></i>
+                </button>
+                
+                
+                
+                <a href="technique" class="btn btn-link me-3">
+                    <i class="fas fa-home fa-lg text-white"></i>
+                </a>
+            </div>
+        </nav>
+        
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+                <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                    <div class="sb-sidenav-menu">
+                        <div class="nav">
+                            <div class="sb-sidenav-menu-heading text-white">Interface</div>
+                            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
+                                <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+                                Gestion
+                                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                            </a>
+                            <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    <a class="nav-link" href="#">Etude de faisabilité</a>
+                                    <a class="nav-link" href="devis">Création de devis</a>
+                                    <a class="nav-link" href="#">Etat d'installation</a>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sb-sidenav-footer text-white">
+                        <div class="small">Connecté en tant que:</div>
+                        Utilisateur Technique
+                    </div>
+                </nav>
+            </div>
+            
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid px-4" style="background-color: inherit;">
+                        <h1 class="mt-4">Etat d'installation</h1>
+                        <ol class="breadcrumb mb-4">
+                            <li class="breadcrumb-item active">Demandes de Liaisons spécialisées</li>
+                        </ol>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-table me-1"></i>
+                                    <span class="fw-bold">Demandes en attente</span>
+                                </div>
+                                <button class="btn btn-modern">
+                                    <i class="fas fa-plus me-1"></i> Nouvelle demande
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <table id="pendingRequestsTable" class="table table-modern table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>ID Demande</th>
+                                            <th>Client</th>
+                                            <th>Extrémité A</th>
+                                            <th>Extrémité B</th>
+                                            <th>Type de liaison</th>
+                                            <th>Nom de l'institution</th>
+                                            <th>Date de demande</th>
+                                            <th>dossier_number</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                   <tbody id="requestsBody">
+</tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy; Algérie Télécom 2023</div>
+                            <div>
+                                <a href="#">Politique de confidentialité</a>
+                                &middot;
+                                <a href="#">Conditions d'utilisation</a>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+        <script>
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            
+            const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const currentTheme = localStorage.getItem('theme') || (userPrefersDark ? 'dark' : 'light');
+            
+            
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
+                    htmlElement.setAttribute('data-bs-theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    htmlElement.setAttribute('data-bs-theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+            
+            var socket = io.connect('http://' + document.domain + ':' + location.port +'/notifications');
+            const currentUserId = 1; 
+            
+            socket.on('new_notification', function(data) {
+                if (data.user_id === currentUserId) {
+                    const notificationCount = document.getElementById('notification-count');
+                    notificationCount.style.display = 'inline-block';
+                    const currentCount = parseInt(notificationCount.textContent) || 0;
+                    notificationCount.textContent = currentCount + 1;
+                    
+                
+                    notificationCount.classList.add('animate__animated', 'animate__bounce');
+                    setTimeout(() => {
+                        notificationCount.classList.remove('animate__animated', 'animate__bounce');
+                    }, 1000);
+                }
+            });
+            
+            setTimeout(() => {
+                socket.emit('new_notification', {user_id: currentUserId});
+            }, 3000);
+        </script>
+    </body>
+</html>
+                
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy; Algérie Télécom 2023</div>
+                            <div>
+                                <a href="#">Politique de confidentialité</a>
+                                &middot;
+                                <a href="#">Conditions d'utilisation</a>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+        <script>
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            
+            const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const currentTheme = localStorage.getItem('theme') || (userPrefersDark ? 'dark' : 'light');
+            
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
+                    htmlElement.setAttribute('data-bs-theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    htmlElement.setAttribute('data-bs-theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+            
+            var socket = io.connect('http://' + document.domain + ':' + location.port +'/notifications');
+            const currentUserId = 1; 
+            
+            socket.on('new_notification', function(data) {
+                if (data.user_id === currentUserId) {
+                    const notificationCount = document.getElementById('notification-count');
+                    notificationCount.style.display = 'inline-block';
+                    const currentCount = parseInt(notificationCount.textContent) || 0;
+                    notificationCount.textContent = currentCount + 1;
+                    
+                    notificationCount.classList.add('animate__animated', 'animate__bounce');
+                    setTimeout(() => {
+                        notificationCount.classList.remove('animate__animated', 'animate__bounce');
+                    }, 1000);
+                }
+            });
+            
+            setTimeout(() => {
+                socket.emit('new_notification', {user_id: currentUserId});
+            }, 3000);
+        </script>
+    
+                </main>
+                
+                <footer class="py-4 bg-light mt-auto">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex align-items-center justify-content-between small">
+                            <div class="text-muted">Copyright &copy; Algérie Télécom 2023</div>
+                            <div>
+                                <a href="#">Politique de confidentialité</a>
+                                &middot;
+                                <a href="#">Conditions d'utilisation</a>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+        <script>
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            
+            const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const currentTheme = localStorage.getItem('theme') || (userPrefersDark ? 'dark' : 'light');
+            
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
+                    htmlElement.setAttribute('data-bs-theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    htmlElement.setAttribute('data-bs-theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+            
+            var socket = io.connect('http://' + document.domain + ':' + location.port +'/notifications');
+            const currentUserId = 1;
+            
+            socket.on('new_notification', function(data) {
+                if (data.user_id === currentUserId) {
+                    const notificationCount = document.getElementById('notification-count');
+                    notificationCount.style.display = 'inline-block';
+                    const currentCount = parseInt(notificationCount.textContent) || 0;
+                    notificationCount.textContent = currentCount + 1;
+                    
+                    notificationCount.classList.add('animate__animated', 'animate__bounce');
+                    setTimeout(() => {
+                        notificationCount.classList.remove('animate__animated', 'animate__bounce');
+                    }, 1000);
+                }
+            });
+            
+            setTimeout(() => {
+                socket.emit('new_notification', {user_id: currentUserId});
+            }, 3000);
+        </script>
+    
+                </main>
+                <footer class="py-4 bg-light mt-auto">
+                 
+                </footer>
+            </div>
+        </div>
+        <div class="modal fade" id="devisModal" tabindex="-1" aria-labelledby="devisModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="devisModalLabel">Créer un devis</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="devisForm">
+                    <input type="hidden" id="liaisonId" name="liaison_id">
+                    
+                    <div class="mb-3">
+                        <label for="montant" class="form-label">Montant (DA)</label>
+                        <input type="number" step="0.01" class="form-control" id="montant" name="montant" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="duree_validite" class="form-label">Durée de validité (jours)</label>
+                        <input type="number" class="form-control" id="duree_validite" name="duree_validite" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="conditions_paiement" class="form-label">Conditions de paiement</label>
+                        <select class="form-select" id="conditions_paiement" name="conditions_paiement" required>
+                            <option value="30 jours net">30 jours net</option>
+                            <option value="50% à la commande, 50% à la livraison">50% à la commande, 50% à la livraison</option>
+                            <option value="100% à la commande">100% à la commande</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="details" class="form-label">Détails supplémentaires</label>
+                        <textarea class="form-control" id="details" name="details" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" id="submitDevis">Enregistrer le devis</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="static/assets/js6/scripts.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+        <script src="static/assets/assets6/demo/chart-area-demo.js"></script>
+        <script src="static/assets/assets6/demo/chart-bar-demo.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
+        <script src="static/assets/js6/datatables-simple-demo.js"></script>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+        <script>
+            var socket = io.connect('http://' + document.domain + ':' + location.port);
+        
+            socket.on('new_notification', function(data) {
+                const notificationCount = document.getElementById('notification-count');
+                notificationCount.style.display = 'inline-block';
+                notificationCount.textContent = parseInt(notificationCount.textContent) + 1;
+            });
+        
+        <!-- Modal pour créer un devis -->
+
+    </body>
+   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+    fetch('/api/liaisons_with_dossier')
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.getElementById("requestsBody");
+            tbody.innerHTML = ""; 
+
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="text-center">Aucune liaison avec un numéro de dossier.</td>
+                    </tr>`;
+                return;
+            }
+
+            data.forEach(liaison => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${liaison.id}</td>
+                    <td>${liaison.nom}</td>
+                    <td>${liaison.extremite_a}</td>
+                    <td>${liaison.extremite_b}</td>
+                    <td>${liaison.type_liaison}</td>
+                    <td>${liaison.institution}</td>
+                    <td>${liaison.date_creation}</td>
+                    <td>${liaison.dossier_number}</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary">Envoyé Etat d'installation</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        })
+        .catch(error => {
+            console.error("Erreur lors du chargement des liaisons :", error);
+            document.getElementById("requestsBody").innerHTML = `
+                <tr>
+                    <td colspan="10" class="text-center text-danger">Erreur lors du chargement des données.</td>
+                </tr>`;
+        });
+});
+</script>
+
+
+
+    </body>
+</html>
+ 

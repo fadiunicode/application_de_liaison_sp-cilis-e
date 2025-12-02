@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Devis {{ devis.id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h2 { color: #2c3e50; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        td, th { padding: 8px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h2>Devis n°{{ devis.id }}</h2>
+    <p><strong>Client :</strong> {{ devis.client }}</p>
+    <p><strong>Montant :</strong> {{ devis.montant }} DA</p>
+    <p><strong>Durée de validité :</strong> {{ devis.duree_validite }} jours</p>
+    <p><strong>Conditions de paiement :</strong> {{ devis.conditions_paiement }}</p>
+    <p><strong>Détails :</strong> {{ devis.details }}</p>
+</body>
+</html>

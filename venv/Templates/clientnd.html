@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Tableau de bord pour le service corporate" />
+    <meta name="author" content="" />
+    <title>Dashboard - Service Corporate</title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="static/assets/css6/styles.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <style>
+        /* ----------- FONTES ET VARIABLES ----------- */
+        body, .table-modern, .table-modern th, .table-modern td {
+            font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #60a5fa;
+            --primary-dark: #1e3a8a;
+            --glass-bg-light: linear-gradient(120deg, #e5e7eb 0%, #c7d2fe 100%);
+            --glass-bg-dark: rgba(30,40,60,0.82);
+            --glass-border-light: rgba(120,160,220,0.19);
+            --glass-border-dark: rgba(74,144,226,0.38);
+            --glass-shadow: 0 8px 32px rgba(31,38,135,0.13);
+            --text-light: #1e293b;
+            --text-dark: #eaf6ff;
+            --btn-glass: linear-gradient(90deg, #3b82f6 0%, #1e3a8a 100%);
+            --btn-glass-hover: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
+            --bg-gradient-light: linear-gradient(120deg, #e5e7eb 0%, #c7d2fe 100%);
+            --bg-gradient-dark: linear-gradient(135deg, #181f2c 0%, #232c43 100%);
+        }
+
+        /* ----------- CORPS ----------- */
+        body {
+            background: var(--bg-gradient-light);
+            min-height: 100vh;
+            color: var(--text-light);
+            transition: background 0.5s, color 0.5s;
+        }
+
+        /* ----------- NAVBAR & SIDEBAR ----------- */
+        .navbar, .sb-sidenav-dark {
+            background: rgba(38, 84, 129, 0.85) !important;
+            box-shadow: 0 8px 32px rgba(38, 84, 129, 0.18) !important;
+            backdrop-filter: blur(14px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+            border: none !important;
+        }
+        .sb-sidenav-dark {
+            border-right: 1px solid rgba(255,255,255,0.10);
+            border-radius: 0 18px 18px 0;
+        }
+        .sb-sidenav-dark .sb-sidenav-menu .nav-link,
+        .sb-sidenav-dark .sb-sidenav-menu-heading,
+        .sb-sidenav-footer {
+            color: #eaf6ff !important;
+        }
+        .sb-sidenav-dark .sb-sidenav-menu .nav-link:hover,
+        .sb-sidenav-dark .sb-sidenav-menu .nav-link.active {
+            background: rgba(255,255,255,0.10);
+            color: #fff !important;
+            box-shadow: 0 2px 12px rgba(38, 84, 129, 0.13);
+        }
+
+        /* ----------- TITRES ----------- */
+        h1, h2, .table-modern thead th {
+            color: var(--primary-dark);
+            text-shadow: 
+                0 0 4px var(--primary-light),
+                0 2px 6px var(--primary-dark);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            background: none;
+            transition: color 0.3s;
+        }
+
+        /* ----------- MODAL ----------- */
+        .modal-content {
+            background: rgba(38, 84, 129, 0.35);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(38, 84, 129, 0.18);
+            color: var(--text-dark);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ----------- CARDS ----------- */
+        .card {
+            background: rgba(236, 242, 255, 0.85);
+            border: 1px solid var(--glass-border-light);
+            box-shadow: var(--glass-shadow);
+            border-radius: 18px;
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            color: var(--text-light);
+            overflow: hidden;
+            transition: background 0.5s, color 0.5s;
+        }
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid var(--glass-border-light);
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .card:hover {
+            box-shadow: 0 10px 30px #2563eb44;
+        }
+
+        /* ----------- TABLEAU GLASS ----------- */
+        .table-modern {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            background: rgba(228, 241, 255, 0.93);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.22);
+            border: 1px solid rgba(120,160,220,0.13);
+            transition: background-color 0.3s;
+            min-width: 100%; /* Garantit que le tableau utilise toute la largeur */
+        }
+        .table-modern::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            border-radius: 18px;
+            background: linear-gradient(120deg, rgba(255,255,255,0.13), rgba(255,255,255,0.08));
+            opacity: 0.7;
+            z-index: 0;
+            filter: blur(1px) brightness(1.08);
+        }
+        .table-modern thead th {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #eaf6ff;
+            text-align: center;
+            padding: 14px 16px;
+            font-weight: 700;
+            text-transform: capitalize;
+            border: none;
+            z-index: 1;
+        }
+        .table-modern td {
+            padding: 12px 15px; /* Augmentation du padding pour plus d'espace */
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            text-align: center;
+            background: transparent;
+            position: relative;
+            z-index: 1;
+            max-width: 200px; /* Limite la largeur des cellules */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .table-modern td:hover {
+            overflow: visible;
+            white-space: normal;
+            background: rgba(255,255,255,0.15);
+            z-index: 2;
+        }
+        .table-modern tbody tr {
+            background: rgba(200, 220, 255, 0.13);
+            box-shadow: 0 2px 16px rgba(44, 62, 80, 0.11);
+            transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+        }
+        .table-modern tbody tr:hover {
+            background: rgba(74, 144, 226, 0.25);
+            color: #fff;
+            box-shadow: 0 10px 28px rgba(74, 144, 226, 0.18);
+            transform: scale(1.005);
+        }
+
+        /* ----------- BOUTONS ----------- */
+        .btn-modern, .btn-glass {
+            background: var(--btn-glass);
+            color: #fff !important;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            box-shadow: 0 2px 12px #2563eb33;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+        }
+        .btn-modern:hover, .btn-glass:hover, .btn-glass:focus {
+            background: var(--btn-glass-hover);
+            box-shadow: 0 6px 24px #60a5fa99;
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* ----------- DARK MODE ----------- */
+        [data-bs-theme="dark"] body {
+            background: var(--bg-gradient-dark);
+            color: var(--text-dark);
+        }
+        [data-bs-theme="dark"] .navbar,
+        [data-bs-theme="dark"] .sb-sidenav-dark,
+        [data-bs-theme="dark"] .card,
+        [data-bs-theme="dark"] .table-modern {
+            background: var(--glass-bg-dark) !important;
+            border: 1px solid var(--glass-border-dark) !important;
+            color: var(--text-dark) !important;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.3) !important;
+        }
+        [data-bs-theme="dark"] .table-modern thead th {
+            background: linear-gradient(90deg, #223a5f 0%, #2563eb 100%);
+            color: #a8c0ff;
+            text-shadow: 0 0 12px var(--primary-light), 0 2px 8px #223a5f;
+        }
+        [data-bs-theme="dark"] .table-modern tbody tr {
+            background: rgba(30, 40, 60, 0.55);
+        }
+        [data-bs-theme="dark"] .table-modern tbody tr:hover {
+            background: rgba(59, 130, 246, 0.23);
+        }
+        [data-bs-theme="dark"] .table-modern td {
+            color: #ffffff !important;
+        }
+        [data-bs-theme="dark"] h1, [data-bs-theme="dark"] h2 {
+            color: #a8c0ff;
+            text-shadow: 0 0 20px var(--primary-light), 0 2px 12px #223a5f;
+        }
+        [data-bs-theme="dark"] .btn-modern,
+        [data-bs-theme="dark"] .btn-glass {
+            background: linear-gradient(90deg, #60a5fa 0%, #223a5f 100%);
+        }
+        [data-bs-theme="dark"] .btn-modern:hover,
+        [data-bs-theme="dark"] .btn-glass:hover {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 6px #60a5fa, 0 0 12px #2563eb;
+            }
+            50% {
+                text-shadow: 0 0 12px #60a5fa, 0 0 24px #2563eb;
+            }
+        }
+
+        .logo-container span {
+            animation: glow 2.5s ease-in-out infinite;
+            color: #2563eb;
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+        }
+
+        /* ----------- LED BOUTONS NAVBAR ----------- */
+        .navbar .btn {
+            background: linear-gradient(90deg, #3b82f6 0%, #1e3a8a 100%);
+            border: none;
+            color: #fff !important;
+            font-weight: 600;
+            border-radius: 10px;
+            box-shadow:
+                0 0 8px #60a5fa,
+                0 0 16px #2563eb,
+                0 0 24px #2563eb66;
+            transition: all 0.25s ease-in-out;
+        }
+
+        .navbar .btn:hover {
+            background: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
+            transform: scale(1.05) translateY(-2px);
+            box-shadow:
+                0 0 10px #60a5fa,
+                0 0 20px #60a5fa,
+                0 0 28px #2563eb;
+        }
+
+        .navbar .btn:active {
+            transform: scale(0.95) translateY(2px);
+            box-shadow: 0 2px 8px #2563eb88;
+        }
+        #sidebarToggle,
+        #sidebarToggle:focus,
+        #sidebarToggle:hover {
+            background: none !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            color: #eaf6ff !important;
+            outline: none !important;
+            border: none !important;
+            transition: none !important;
+        }
+        #sidebarToggle i {
+            text-shadow: none !important;
+            box-shadow: none !important;
+        }
+        .corporate-glow {
+            color: #eaf6ff;
+            font-size: 1.4rem;
+            letter-spacing: 0.08em;
+            text-shadow:
+                0 0 8px #60a5fa,
+                0 0 16px #2563eb,
+                0 2px 6px #1e3a8a,
+                0 0 32px #60a5fa;
+            font-weight: 900;
+            transition: text-shadow 0.3s, color 0.3s;
+            animation: glow-corporate 2.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-corporate {
+            0% {
+                text-shadow:
+                    0 0 8px #60a5fa,
+                    0 0 16px #2563eb,
+                    0 2px 6px #1e3a8a,
+                    0 0 32px #60a5fa;
+            }
+            100% {
+                text-shadow:
+                    0 0 16px #60a5fa,
+                    0 0 32px #2563eb,
+                    0 2px 12px #1e3a8a,
+                    0 0 48px #60a5fa;
+            }
+        }
+        
+        /* AJUSTEMENTS SPÉCIFIQUES POUR LE TABLEAU */
+        .table-responsive-container {
+            overflow-x: auto;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        
+        .status-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-confirmed {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-signed {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .status-pending {
+            background-color: #ffedd5;
+            color: #9a3412;
+        }
+        
+        .dossier-preview {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e6f7ff 100%);
+            border: 1px dashed #3b82f6;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .dossier-preview:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+        
+        #dossierNumberPreview {
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .card-info {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+        
+        .card-info .card-body {
+            padding: 1rem;
+        }
+        
+        .info-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+        
+        .notification-badge {
+            font-size: 0.6rem;
+            padding: 3px 6px;
+        }
+    </style>
+</head>
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand">
+        <a class="navbar-brand ps-3 d-flex align-items-center" href="index.html">
+            <img src="{{ url_for('static', filename='assets/images1/logo-at.png') }}" 
+                 alt="Logo Algérie Télécom" 
+                 width="60" 
+                 height="30" 
+                 class="me-2">
+            <span class="fw-bold corporate-glow">Corporate</span>
+        </a>
+        
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" 
+                id="sidebarToggle" 
+                href="#!" 
+                style="transform: translateX(-6px);">
+            <i class="fas fa-bars text-white"></i>
+        </button>
+        
+        <div class="ms-auto d-flex align-items-center">
+            <button id="theme-toggle" class="btn btn-link me-3 theme-toggle" title="Toggle theme">
+                <i class="fas fa-moon fa-lg text-white"></i>
+            </button>
+            
+            <a href="corporate" class="btn btn-link me-3">
+                <i class="fas fa-home fa-lg text-white"></i>
+            </a>
+        </div>
+    </nav>
+    
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading text-white">Interface</div>
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
+                            <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+                            Gestion
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="#">Etude de faisabilité</a>
+                                <a class="nav-link" href="devis">Création de devis</a>
+                                <a class="nav-link" href="#">Etat d'installation</a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer text-white">
+                    <div class="small">Connecté en tant que:</div>
+                    Utilisateur Corporate
+                </div>
+            </nav>
+        </div>
+        
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4" style="background-color: inherit;">
+                    <h1 class="mt-4">Demandes Confirmées et Signées</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="#">Accueil</a></li>
+                        <li class="breadcrumb-item active">numéro de dossier</li>
+                    </ol>
+                    
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-file-contract me-1"></i>
+                                <span class="fw-bold">Numéros de dossier</span>
+                            </div>
+                            <div class="d-flex">
+                                <button id="refreshTable" class="btn btn-modern me-2">
+                                    <i class="fas fa-sync-alt me-1"></i> Actualiser
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <!-- AJOUT DU CONTENEUR RESPONSIVE -->
+                            <div class="table-responsive-container">
+                                <table id="confirmedRequestsTable" class="table table-modern table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>ID Demande</th>
+                                            <th>Client</th>
+                                            <th>Date Signature</th>
+                                            <th>Type Liaison</th>
+                                            <th>Point A</th>
+                                            <th>Point B</th>
+                                            <th>Numéro Dossier</th>
+                                            <th>Statut</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="confirmedRequestsBody">
+                                        <tr>
+                                            <td colspan="9" class="text-center">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Chargement...</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+           
+        </div>
+    </div>
+
+    <div class="modal fade" id="confirmationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-file-alt me-2"></i>
+                        Attribution du numéro de dossier
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="container-fluid">
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card card-info">
+                                    <div class="card-body">
+                                        <h6 class="info-title"><i class="fas fa-user me-2"></i> Informations client</h6>
+                                        <p class="mb-1"><strong>Nom :</strong> <span id="modalClientName"></span></p>
+                                        <p class="mb-1"><strong>ID Demande :</strong> <span id="modalRequestId"></span></p>
+                                        <p class="mb-1"><strong>Type liaison :</strong> <span id="modalLiaisonType"></span></p>
+                                        <p class="mb-0"><strong>Date signature :</strong> <span id="modalSignatureDate"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card card-info">
+                                    <div class="card-body">
+                                        <h6 class="info-title"><i class="fas fa-map-marker-alt me-2"></i> Points de liaison</h6>
+                                        <p class="mb-1"><strong>Point A :</strong> <span id="modalPointA"></span></p>
+                                        <p class="mb-0"><strong>Point B :</strong> <span id="modalPointB"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-primary d-flex align-items-center">
+                            <i class="fas fa-info-circle fa-2x me-3"></i>
+                            <div>
+                                Un numéro de dossier unique sera généré pour cette demande et un email de notification sera envoyé au client.
+                            </div>
+                        </div>
+                        
+                        <div class="dossier-preview bg-light p-4 rounded text-center mb-4">
+                            <p class="text-muted mb-1">Numéro de dossier attribué</p>
+                            <h2 id="dossierNumberPreview" class="text-primary fw-bold">LS-2024-XXXXXX</h2>
+                            <small class="text-muted">Ce numéro sera envoyé par email au client</small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="commentInput" class="form-label">Ajouter un commentaire (optionnel) :</label>
+                            <textarea class="form-control" id="commentInput" rows="2" placeholder="Message additionnel pour le client..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i> Annuler
+                    </button>
+                    <button type="button" class="btn btn-primary" id="confirmAssignDossier">
+                        <i class="fas fa-paper-plane me-1"></i> Confirmer et envoyer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        
+        const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const currentTheme = localStorage.getItem('theme') || (userPrefersDark ? 'dark' : 'light');
+        
+        if (currentTheme === 'dark') {
+            htmlElement.setAttribute('data-bs-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+        } else {
+            htmlElement.setAttribute('data-bs-theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+        
+        let currentLiaisonId = null;
+        
+        function loadConfirmedRequests() {
+            const tbody = document.getElementById('confirmedRequestsBody');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="9" class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Chargement...</span>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            
+            fetch('/get_confirmed_requests')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.requests && data.requests.length > 0) {
+                        tbody.innerHTML = '';
+                        
+                        data.requests.forEach(request => {
+                            const row = document.createElement('tr');
+                            
+                            const dateObj = new Date(request.date);
+                            const formattedDate = dateObj.toLocaleDateString('fr-FR', {
+                                day: '2-digit',
+                                month: '2-digit',
+                                year: 'numeric'
+                            });
+                            
+                            row.innerHTML = `
+                                <td>${request.id}</td>
+                                <td>${request.client}</td>
+                                <td>${formattedDate}</td>
+                                <td>${request.type_liaison}</td>
+                                <td>${request.extremite_a}</td>
+                                <td>${request.extremite_b}</td>
+                                <td>${request.dossier_number || 'Non attribué'}</td>
+                                <td>
+                                    <div class="status-container">
+                                        <span class="status-badge status-confirmed">Confirmé</span>
+                                        <span class="status-badge status-signed">Signé</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn btn-modern assign-dossier-btn" data-id="${request.id}">
+                                        <i class="fas fa-file-contract me-1"></i> Attribuer un numéro
+                                    </button>
+                                </td>
+                            `;
+                            
+                            tbody.appendChild(row);
+                        });
+
+                        document.querySelectorAll('.assign-dossier-btn').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                const requestId = this.getAttribute('data-id');
+                                const row = this.closest('tr');
+                                
+                                const clientName = row.querySelector('td:nth-child(2)').textContent;
+                                const dateSignature = row.querySelector('td:nth-child(3)').textContent;
+                                const liaisonType = row.querySelector('td:nth-child(4)').textContent;
+                                const pointA = row.querySelector('td:nth-child(5)').textContent;
+                                const pointB = row.querySelector('td:nth-child(6)').textContent;
+                                
+                                document.getElementById('modalClientName').textContent = clientName;
+                                document.getElementById('modalRequestId').textContent = requestId;
+                                document.getElementById('modalSignatureDate').textContent = dateSignature;
+                                document.getElementById('modalLiaisonType').textContent = liaisonType;
+                                document.getElementById('modalPointA').textContent = pointA;
+                                document.getElementById('modalPointB').textContent = pointB;
+                                
+                                currentLiaisonId = requestId;
+                                
+                                updateDossierPreview();
+                                
+                                const modal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+                                modal.show();
+                            });
+                        });
+                    } else {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="9" class="text-center py-5">
+                                    <i class="fas fa-file-alt fa-3x text-muted mb-3"></i>
+                                    <p class="mb-0">Aucune demande confirmée et signée disponible</p>
+                                    <p class="text-muted small">Toutes les demandes sont traitées ou en attente de signature</p>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                })
+                .catch(error => {
+                    console.error('Erreur:', error);
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="9" class="text-center text-danger py-5">
+                                <i class="fas fa-exclamation-triangle fa-2x mb-3"></i>
+                                <p>Erreur lors du chargement des données</p>
+                                <button class="btn btn-sm btn-outline-primary" onclick="loadConfirmedRequests()">
+                                    <i class="fas fa-redo me-1"></i> Réessayer
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+        }
+        
+        function generateDossierPreview() {
+            const year = new Date().getFullYear();
+            const randomChars = Math.random().toString(36).substring(2, 8).toUpperCase();
+            return `LS-${year}-${randomChars}`;
+        }
+        
+        function updateDossierPreview() {
+            const previewElement = document.getElementById('dossierNumberPreview');
+            previewElement.textContent = generateDossierPreview();
+            
+$            previewElement.classList.remove('text-primary');
+            previewElement.classList.add('text-success');
+            
+            setTimeout(() => {
+                previewElement.classList.remove('text-success');
+                previewElement.classList.add('text-primary');
+            }, 500);
+        }
+        
+        function assignDossierNumber(liaisonId) {
+            const dossierNumber = generateDossierPreview();
+            
+            fetch(`/assign_dossier_number/${liaisonId}`, { 
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    dossierNumber: dossierNumber
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification(`Numéro de dossier attribué: ${dossierNumber}`, 'success');
+                    
+                    setTimeout(() => {
+                        loadConfirmedRequests();
+                    }, 2000);
+                } else {
+                    showNotification(`Erreur: ${data.message}`, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                showNotification(`Erreur: ${error.message}`, 'error');
+            });
+        }
+        
+        function showNotification(message, type = 'success') {
+            const existingNotifications = document.querySelectorAll('.custom-notification');
+            existingNotifications.forEach(notification => notification.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `custom-notification alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = `
+                top: 20px;
+                right: 20px;
+                z-index: 1100;
+                min-width: 300px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            `;
+            
+            notification.innerHTML = `
+                <strong>${type === 'success' ? 'Succès!' : 'Erreur!'}</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 150);
+            }, 5000);
+        }
+        
+        document.getElementById('confirmAssignDossier').addEventListener('click', function() {
+            if (currentLiaisonId) {
+                assignDossierNumber(currentLiaisonId);
+                bootstrap.Modal.getInstance(document.getElementById('confirmationModal')).hide();
+            }
+        });
+        
+        document.getElementById('refreshTable').addEventListener('click', loadConfirmedRequests);
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadConfirmedRequests();
+            
+            setInterval(loadConfirmedRequests, 30000);
+            
+            setInterval(updateDossierPreview, 3000);
+        });
+    </script>
+     <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const body = document.body;
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', function (e) {
+            e.preventDefault();
+            body.classList.toggle('sb-sidenav-toggled');
+        });
+    }
+});
+</script>
+</body>
+</html>

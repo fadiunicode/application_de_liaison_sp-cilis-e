@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Index - Company Bootstrap Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <link href="static/assets/img/favicon.png" rel="icon">
+  <link href="static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <link href="static/assets/css/main.css" rel="stylesheet">
+
+
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container position-relative d-flex align-items-center">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto">
+        <img src="{{ url_for('static', filename='assets/télécharger.jpg') }}" alt="Logo Algérie Télécom" width="30" height="30">     
+
+        <h1 class="sitename">Algérie Télécom</h1> </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li class="dropdown"><a href="about.html"><span>consulter mon compte </span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="espacefacture">Espace factures</a></li>
+              <li><a href="espaceContracts">Consulter mes contracts</a></li>
+              <li><a href="tableau">Consulter mes demandes</a></li>
+
+              <li class="dropdown"><a href="#"><span>Gérer mes comptes</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="nvdemande">Demander une nouvelle liason</a></li>
+                  <li><a href="modifier">Modifier ma liason</a></li>
+                  <li><a href="resilier">Résilier mes contracts</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><a href="messages">Espace devis</a></li>
+          <li><a href="services.html">Mes infos</a></li>
+
+          <li><a href="contact.html">Contact</a></li>
+          <a href="{{ url_for('logout') }}">Se déconnecter</a>        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section id="hero" class="hero section dark-background">
+
+      <div id="hero-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+
+        <div class="carousel-item active">
+          <img src="static/assets/img/Logoo.png" alt="">
+          <div class="container">
+            <h2>Vous êtes chef d'entreprise et vous souhaitez sous-traiter avec Algérie Télécom ?</h2>
+            <p>N’hésitez pas à consulter la rubrique des appels d’offres et avis de consultations et ce afin de connaitre toute l’actualité de ces derniers, à savoir : les nouveaux appels d’offres et avis de consultations, les mises à jours, les infructuosités, les annulations, les prorogations…</p>
+            <a href="about.html" class="btn-get-started">Read More</a>
+          </div>
+        </div>
+
+       
+
+
+       
+
+        
+
+        <ol class="carousel-indicators"></ol>
+
+      </div>
+
+    </section>
+
+    <section id="about" class="about section">
+
+      <div class="container">
+
+        <div class="row position-relative">
+
+
+          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="inner-title">Contactez-nous</h2>
+            <div class="our-story">
+              <h3>Contactez-nous au numéro 12 
+              </h3>
+              <p>Algérie Télécom met à votre disposition le numéro 12 pour vous accompagner où que vous soyez. 
+
+                Pour toute demande d'information, d'assistance ou de réclamation, vous pouvez composer le 12 à partir de votre téléphone fixe (gratuit) ou mobile (4 DA/min).
+                
+                Notre service clientèle reste à votre disposition 7 jours sur 7, de 08h00 à 00h00.</p>
+             
+
+             
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    
+
+    
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Algérie Télécom</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>A108 Adam Street</p>
+            <p>New York, NY 535022</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
+            <p><strong>Email:</strong> <span>info@example.com</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">Product Management</a></li>
+            <li><a href="#">Marketing</a></li>
+            <li><a href="#">Graphic Design</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Our Newsletter</h4>
+          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+            <div class="loading">Loading</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Company</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a href=“https://themewagon.com>ThemeWagon
+      </div>
+    </div>
+
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader"></div>
+
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/vendor/php-email-form/validate.js"></script>
+  <script src="static/assets/vendor/aos/aos.js"></script>
+  <script src="static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="static/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="static/assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <script src="static/assets/js/main.js"></script>
+  <script>
+    let timeout = setTimeout(() => {
+      alert("Session expirée.");
+      window.location.href = "{{ url_for('logout') }}";
+    }, 60000); 
+  
+    document.addEventListener("mousemove", () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        alert("Session expirée.");
+        window.location.href = "{{ url_for('logout') }}";
+      }, 60000);
+    });
+  
+    document.addEventListener("keydown", () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        alert("Session expirée.");
+        window.location.href = "{{ url_for('logout') }}";
+      }, 60000);
+    });
+  </script>
+  <script>
+    setInterval(() => {
+      fetch('/check_session')
+        .then(response => {
+          if (response.status === 401) {
+            alert("Session expirée.");
+            window.location.href = "{{ url_for('logout') }}";
+          }
+        });
+    </script>
+</body>
+
+</html>

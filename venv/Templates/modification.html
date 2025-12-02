@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Tableau de Bord - Technique</title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="static/assets/css6/styles.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <style>
+/* ----------- FONTES ET VARIABLES ----------- */
+body, .table-modern, .table-modern th, .table-modern td {
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+}
+
+:root {
+  --primary: #2563eb;
+  --primary-light: #60a5fa;
+  --primary-dark: #1e3a8a;
+  --glass-bg-light: linear-gradient(120deg, #e5e7eb 0%, #c7d2fe 100%);
+  --glass-bg-dark: rgba(30,40,60,0.82);
+  --glass-border-light: rgba(120,160,220,0.19);
+  --glass-border-dark: rgba(74,144,226,0.38);
+  --glass-shadow: 0 8px 32px rgba(31,38,135,0.13);
+  --text-light: #1e293b;
+  --text-dark: #eaf6ff;
+  --btn-glass: linear-gradient(90deg, #3b82f6 0%, #1e3a8a 100%);
+  --btn-glass-hover: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
+  --bg-gradient-light: linear-gradient(120deg, #e5e7eb 0%, #c7d2fe 100%);
+  --bg-gradient-dark: linear-gradient(135deg, #181f2c 0%, #232c43 100%);
+}
+
+/* ----------- CORPS ----------- */
+body {
+  background: var(--bg-gradient-light);
+  min-height: 100vh;
+  color: var(--text-light);
+  transition: background 0.5s, color 0.5s;
+}
+
+/* ----------- NAVBAR & SIDEBAR ----------- */
+.navbar, .sb-sidenav-dark {
+  background: rgba(38, 84, 129, 0.85) !important;
+  box-shadow: 0 8px 32px rgba(38, 84, 129, 0.18) !important;
+  backdrop-filter: blur(14px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+  border: none !important;
+}
+.sb-sidenav-dark {
+  border-right: 1px solid rgba(255,255,255,0.10);
+  border-radius: 0 18px 18px 0;
+}
+.sb-sidenav-dark .sb-sidenav-menu .nav-link,
+.sb-sidenav-dark .sb-sidenav-menu-heading,
+.sb-sidenav-footer {
+  color: #eaf6ff !important;
+}
+.sb-sidenav-dark .sb-sidenav-menu .nav-link:hover,
+.sb-sidenav-dark .sb-sidenav-menu .nav-link.active {
+  background: rgba(255,255,255,0.10);
+  color: #fff !important;
+  box-shadow: 0 2px 12px rgba(38, 84, 129, 0.13);
+}
+
+/* ----------- TITRES ----------- */
+h1, h2, .table-modern thead th {
+  color: var(--primary-dark);
+  text-shadow: 
+    0 0 4px var(--primary-light),
+    0 2px 6px var(--primary-dark);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: none;
+  transition: color 0.3s;
+}
+
+/* ----------- MODAL ----------- */
+.modal-content {
+  background: #f8fafc !important; /* fond clair */
+  color: #1e293b !important;      /* texte foncé */
+  border-radius: 18px;
+  border: 1px solid #2563eb33;
+  box-shadow: 0 8px 32px #2563eb22;
+}
+
+.modal-header, .modal-footer {
+  background: #e3eafc !important;
+  border-bottom: 1px solid #2563eb22;
+  border-top: 1px solid #2563eb22;
+}
+
+.table-hover tbody tr:hover {
+  background: #e0e7ff !important;
+}
+
+/* ----------- CARDS ----------- */
+.card {
+  background: rgba(236, 242, 255, 0.85);
+  border: 1px solid var(--glass-border-light);
+  box-shadow: var(--glass-shadow);
+  border-radius: 18px;
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  color: var(--text-light);
+  overflow: hidden;
+  transition: background 0.5s, color 0.5s;
+}
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--glass-border-light);
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+.card:hover {
+  box-shadow: 0 10px 30px #2563eb44;
+}
+
+/* ----------- TABLEAU GLASS ----------- */
+.table-modern {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(228, 241, 255, 0.93);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.22);
+  border: 1px solid rgba(120,160,220,0.13);
+  transition: background-color 0.3s;
+}
+.table-modern::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(255,255,255,0.13), rgba(255,255,255,0.08));
+  opacity: 0.7;
+  z-index: 0;
+  filter: blur(1px) brightness(1.08);
+}
+.table-modern thead th {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #eaf6ff;
+  text-align: center;
+  padding: 14px 16px;
+  font-weight: 700;
+  text-transform: capitalize;
+  border: none;
+  z-index: 1;
+}
+.table-modern td {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  color: var(--primary-dark);
+  text-align: center;
+  background: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  position: relative;
+  z-index: 1;
+}
+.table-modern td:hover {
+  overflow: visible;
+  white-space: normal;
+  background: rgba(255,255,255,0.15);
+  z-index: 2;
+}
+.table-modern tbody tr {
+  background: rgba(200, 220, 255, 0.13);
+  box-shadow: 0 2px 16px rgba(44, 62, 80, 0.11);
+  transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+.table-modern tbody tr:hover {
+  background: rgba(74, 144, 226, 0.25);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(74, 144, 226, 0.18);
+  transform: scale(1.005);
+}
+
+
+/* ----------- BOUTONS ----------- */
+.btn-modern, .btn-glass, .btn-success, .btn-danger, .btn-primary, .btn-secondary {
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+  color: #fff !important;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 12px #2563eb33;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+.btn-modern:hover, .btn-glass:hover, .btn-success:hover, .btn-danger:hover, .btn-primary:hover, .btn-secondary:hover {
+  background: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
+  box-shadow: 0 6px 24px #60a5fa99;
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* ----------- DARK MODE ----------- */
+[data-bs-theme="dark"] body {
+  background: var(--bg-gradient-dark);
+  color: var(--text-dark);
+}
+[data-bs-theme="dark"] .navbar,
+[data-bs-theme="dark"] .sb-sidenav-dark,
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .table-modern {
+  background: var(--glass-bg-dark) !important;
+  border: 1px solid var(--glass-border-dark) !important;
+  color: var(--text-dark) !important;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.3) !important;
+}
+[data-bs-theme="dark"] .table-modern thead th {
+  background: linear-gradient(90deg, #223a5f 0%, #2563eb 100%);
+  color: #a8c0ff;
+  text-shadow: 0 0 12px var(--primary-light), 0 2px 8px #223a5f;
+}
+[data-bs-theme="dark"] .table-modern tbody tr {
+  background: rgba(30, 40, 60, 0.55);
+}
+[data-bs-theme="dark"] .table-modern tbody tr:hover {
+  background: rgba(59, 130, 246, 0.23);
+}
+[data-bs-theme="dark"] .table-modern td {
+  color: #ffffff !important;
+}
+[data-bs-theme="dark"] h1, [data-bs-theme="dark"] h2 {
+  color: #a8c0ff;
+  text-shadow: 0 0 20px var(--primary-light), 0 2px 12px #223a5f;
+}
+[data-bs-theme="dark"] .btn-modern,
+[data-bs-theme="dark"] .btn-glass {
+  background: linear-gradient(90deg, #60a5fa 0%, #223a5f 100%);
+}
+[data-bs-theme="dark"] .btn-modern:hover,
+[data-bs-theme="dark"] .btn-glass:hover {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+}
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 6px #60a5fa, 0 0 12px #2563eb;
+  }
+  50% {
+    text-shadow: 0 0 12px #60a5fa, 0 0 24px #2563eb;
+  }
+}
+
+.logo-container span {
+  animation: glow 2.5s ease-in-out infinite;
+  color: #2563eb;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+/* ----------- LED BOUTONS NAVBAR ----------- */
+.navbar .btn {
+  background: linear-gradient(90deg, #3b82f6 0%, #1e3a8a 100%);
+  border: none;
+  color: #fff !important;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow:
+    0 0 8px #60a5fa,
+    0 0 16px #2563eb,
+    0 0 24px #2563eb66;
+  transition: all 0.25s ease-in-out;
+}
+
+.navbar .btn:hover {
+  background: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
+  transform: scale(1.05) translateY(-2px);
+  box-shadow:
+    0 0 10px #60a5fa,
+    0 0 20px #60a5fa,
+    0 0 28px #2563eb;
+}
+
+.navbar .btn:active {
+  transform: scale(0.95) translateY(2px);
+  box-shadow: 0 2px 8px #2563eb88;
+}
+#sidebarToggle,
+#sidebarToggle:focus,
+#sidebarToggle:hover {
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  color: #eaf6ff !important;
+  outline: none !important;
+  border: none !important;
+  transition: none !important;
+}
+#sidebarToggle i {
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+.corporate-glow {
+  color: #eaf6ff;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  text-shadow:
+    0 0 8px #60a5fa,
+    0 0 16px #2563eb,
+    0 2px 6px #1e3a8a,
+    0 0 32px #60a5fa;
+  font-weight: 900;
+  transition: text-shadow 0.3s, color 0.3s;
+  animation: glow-corporate 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes glow-corporate {
+  0% {
+    text-shadow:
+      0 0 8px #60a5fa,
+      0 0 16px #2563eb,
+      0 2px 6px #1e3a8a,
+      0 0 32px #60a5fa;
+  }
+  100% {
+    text-shadow:
+      0 0 16px #60a5fa,
+      0 0 32px #2563eb,
+      0 2px 12px #1e3a8a,
+      0 0 48px #60a5fa;
+  }
+}
+</style>
+</head>
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand">
+        <a class="navbar-brand ps-3 d-flex align-items-center" href="index.html">
+            <img src="{{ url_for('static', filename='assets/images1/logo-at.png') }}" alt="Logo Algérie Télécom" width="30" height="30" class="me-2">
+            <span class="fw-bold">Technique</span>
+        </a>
+        
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!" style="transform: translateX(-6px);">
+            <i class="fas fa-bars text-white"></i>
+        </button>
+        
+        <div class="ms-auto d-flex align-items-center">
+            <button id="theme-toggle" class="btn btn-link me-3 theme-toggle" title="Toggle theme">
+                <i class="fas fa-moon fa-lg text-white"></i>
+            </button>
+            
+            <a href="#" class="btn btn-link position-relative me-3" id="notification-icon">
+                <i class="fas fa-bell fa-lg text-white"></i>
+                <span id="notification-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger notification-badge" style="display: none;">0</span>
+            </a>
+            
+            <a href="#" class="btn btn-link me-3">
+                <i class="fas fa-home fa-lg text-white"></i>
+            </a>
+        </div>
+    </nav>
+    
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading text-white">Interface</div>
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
+                            <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
+                            Gestion
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="technique">Etude de faisabilité des nouvelle demandes</a>
+                                <a class="nav-link" href="devis">Création de devis</a>
+                                <a class="nav-link" href="sendstate">Etat d'installation</a>
+                                <a class="nav-link" href="modification">Etude de modification</a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer text-white">
+                    <div class="small">Connecté en tant que:</div>
+                    Utilisateur Technique
+                </div>
+            </nav>
+        </div>
+        
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4" style="background-color: inherit;">
+                    <h1 class="mt-4">Etude de faisabilité des modifications</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item active">Demandes de Liaisons spécialisées</li>
+                    </ol>
+                    
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-table me-1"></i>
+                                <span class="fw-bold">Demandes en attente</span>
+                            </div>
+                            <button class="btn btn-modern">
+                                <i class="fas fa-plus me-1"></i> Nouvelle demande
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive" style="max-width: 100%; overflow-x: auto;">
+                                <table id="pendingRequestsTable" class="table table-modern table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>ID Demande</th>
+                                            <th>Client</th>
+                                            <th>Extrémité A</th>
+                                            <th>Extrémité B</th>
+                                            <th>modification demandé</th>
+                                            <th>Type de liaison</th>
+                                            <th>Nom de l'institution</th>
+                                            <th>Date de demande</th>
+                                            <th>Statut</th>
+                                            <th>Actions</th>
+                                            <th>Devis</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pendingRequestsBody">
+                                        <!-- Les données seront chargées dynamiquement -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal pour les notifications -->
+   <div class="modal fade" id="notificationsModal" tabindex="-1" aria-labelledby="notificationsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="notificationsModalLabel">Notifications de Modification</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID Liaison</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notificationsList">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="devisModal" tabindex="-1" aria-labelledby="devisModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="devisModalLabel">Création de Devis</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="devisForm">
+                        <input type="hidden" id="liaison_id" name="liaison_id">
+                        <input type="hidden" id="notification_id" name="notification_id">
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="client" class="form-label">Client</label>
+                                <input type="text" class="form-control" id="client" name="client" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="institution" class="form-label">Institution</label>
+                                <input type="text" class="form-control" id="institution" name="institution" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="date_devis" class="form-label">Date du devis</label>
+                                <input type="date" class="form-control" id="date_devis" name="date_devis" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="validite" class="form-label">Validité (jours)</label>
+                                <input type="number" class="form-control" id="validite" name="validite" min="1" max="365" value="30" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="montant" class="form-label">Montant total (DA)</label>
+                            <input type="number" class="form-control" id="montant" name="montant" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="details" class="form-label">Détails du devis</label>
+                            <textarea class="form-control" id="details" name="details" rows="4" required></textarea>
+                        </div>
+                        
+
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" id="saveDevisBtn" class="btn btn-primary">Enregistrer le devis</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+    
+    <script>
+        
+function loadAndDisplayModificationNotifications() {
+    fetch('/get_modification_notifications')
+        .then(response => response.json())
+        .then(data => {
+            const notificationsList = document.getElementById('notificationsList');
+            notificationsList.innerHTML = '';
+
+            if (data.notifications && data.notifications.length > 0) {
+                data.notifications.forEach(notification => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${notification.liaison_id}</td>
+                        <td>${notification.message}</td>
+                        <td>${notification.date_demande || 'N/A'}</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm transmit-btn" 
+                                    data-notification-id="${notification.id}">
+                                lire
+                            </button>
+                        </td>
+                    `;
+                    notificationsList.appendChild(row);
+                });
+            } else {
+                notificationsList.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="text-center">Aucune notification</td>
+                    </tr>
+                `;
+            }
+        });
+}
+
+document.addEventListener('click', function(event) {
+    if (event.target.classList.contains('transmit-btn') || 
+        event.target.closest('.transmit-btn')) {
+        
+        const button = event.target.classList.contains('transmit-btn') 
+            ? event.target 
+            : event.target.closest('.transmit-btn');
+        
+        const notificationId = button.getAttribute('data-notification-id');
+        
+        fetch('/transmit_modification_notification', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ notification_id: notificationId })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const row = button.closest('tr');
+                if (row) row.remove();
+                
+                updateNotificationCount();
+            } else {
+                alert('Erreur: ' + (data.error || 'Échec de la mise à jour'));
+            }
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            alert('Erreur réseau: ' + error.message);
+        });
+    }
+});
+        function updateNotificationCount() {
+    fetch('/count_modification_notifications')
+        .then(response => response.json())
+        .then(data => {
+            const notificationCount = document.getElementById('notification-count');
+            if (data.count > 0) {
+                notificationCount.style.display = 'inline-block';
+                notificationCount.textContent = data.count;
+            } else {
+                notificationCount.style.display = 'none';
+                notificationCount.textContent = '0';
+            }
+        });
+}
+
+        document.getElementById('notification-icon').addEventListener('click', function(e) {
+            e.preventDefault();
+            loadAndDisplayModificationNotifications();
+            var modal = new bootstrap.Modal(document.getElementById('notificationsModal'));
+            modal.show();
+        });
+
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('transmit-btn')) {
+                const notificationId = event.target.getAttribute('data-notification-id');
+                
+                fetch('/transmit_modification_notification', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ notification_id: notificationId })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        loadAndDisplayModificationNotifications();
+                        updateNotificationCount();
+                    }
+                })
+                .catch(error => console.error('Erreur:', error));
+            }
+        });
+
+function loadReadModificationLiaisons() {
+    const tbody = document.getElementById('pendingRequestsBody');
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="10" class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Chargement...</span>
+                </div>
+            </td>
+        </tr>
+    `;
+
+    fetch('/get_read_modification_liaisons')
+        .then(response => {
+            if (!response.ok) throw new Error(`Erreur HTTP! Statut: ${response.status}`);
+            return response.json();
+        })
+        .then(data => {
+            if (data.error) throw new Error(data.error);
+            
+            tbody.innerHTML = '';
+            
+            if (!data.data || data.data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="text-center">Aucune demande trouvée</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            data.data.forEach(req => {
+                const formattedDate = req.date ? new Date(req.date).toLocaleDateString() : 'N/A';
+                
+                let statusBadge = '';
+                if (req.faisabilitee_modification === 'validé') {
+                    statusBadge = '<span class="badge bg-success">Validé</span>';
+                } else if (req.faisabilitee_modification === 'refusé') {
+                    statusBadge = '<span class="badge bg-danger">Refusé</span>';
+                } else {
+                    statusBadge = '<span class="badge bg-warning">En attente</span>';
+                }
+                
+                let actionButtons = '';
+                if (!req.faisabilitee_modification || req.faisabilitee_modification === 'en attente') {
+                    actionButtons = `
+                        <button class="btn btn-success btn-sm validate-btn" 
+                                data-id="${req.notification_id}">
+                            <i class="fas fa-check"></i> Valider
+                        </button>
+                        <button class="btn btn-danger btn-sm reject-btn" 
+                                data-id="${req.notification_id}" style="margin-left:5px;">
+                            <i class="fas fa-times"></i> Refuser
+                        </button>
+                    `;
+                } else {
+                    actionButtons = `
+                        <button class="btn btn-primary btn-sm view-btn" 
+                                data-id="${req.notification_id}">
+                            <i class="fas fa-eye"></i> Voir
+                        </button>
+                    `;
+                }
+                
+                let devisCell = '';
+                if (req.devis_id) {
+                    devisCell = `
+                        <td>
+                            <span class="badge bg-success">Déjà créé</span>
+                            <button class="btn btn-sm btn-info mt-1 view-devis-btn" data-devis-id="${req.devis_id}">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    `;
+                } else {
+                    devisCell = `
+                        <td>
+                            <button class="btn btn-primary btn-sm create-devis-btn" 
+                                    data-id="${req.notification_id}"
+                                    data-liaison-id="${req.liaison_id}"
+                                    data-client="${req.nom || 'N/A'}"
+                                    data-institution="${req.institution || 'N/A'}">
+                                <i class="fas fa-file-invoice-dollar"></i> Créer
+                            </button>
+                        </td>
+                    `;
+                }
+                
+                const row = `
+                <tr>
+                    <td>${req.liaison_id}</td>
+                    <td>${req.nom || 'N/A'}</td>
+                    <td>${req.extremite_a || 'N/A'}</td>
+                    <td>${req.extremite_b || 'N/A'}</td>
+                    <td>${req.modification_demande || 'N/A'}</td>
+                    <td>${req.type_liaison || 'N/A'}</td>
+                    <td>${req.institution || 'N/A'}</td>
+                    <td>${formattedDate}</td>
+                    <td>${statusBadge}</td>
+                    <td>${actionButtons}</td>
+                    ${devisCell}
+                </tr>`;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+        })
+        .catch(error => {
+            console.error("Erreur:", error);
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="10" class="text-center text-danger">
+                        Erreur de chargement: ${error.message}
+                        <button class="btn btn-sm btn-warning mt-2" onclick="loadReadModificationLiaisons()">
+                            <i class="fas fa-sync"></i> Réessayer
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+}
+
+function validateModification(notificationId) {
+    if (confirm("Êtes-vous sûr de vouloir valider cette modification ?")) {
+        sendModificationDecision(notificationId, 'validé');
+    }
+}
+
+function rejectModification(notificationId) {
+    if (confirm("Êtes-vous sûr de vouloir refuser cette modification ?")) {
+        sendModificationDecision(notificationId, 'refusé');
+    }
+}
+
+function sendModificationDecision(notificationId, decision) {
+    fetch('/update_modification_status', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            notification_id: notificationId,
+            status: decision
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            loadReadModificationLiaisons();
+        } else {
+            alert("Erreur lors de la mise à jour: " + (data.error || "Erreur inconnue"));
+        }
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+        alert('Erreur réseau: ' + error.message);
+    });
+}
+
+document.addEventListener('click', (e) => {
+    if (e.target.closest('.validate-btn')) {
+        const btn = e.target.closest('.validate-btn');
+        const notificationId = btn.dataset.id;
+        validateModification(notificationId);
+    }
+    else if (e.target.closest('.reject-btn')) {
+        const btn = e.target.closest('.reject-btn');
+        const notificationId = btn.dataset.id;
+        rejectModification(notificationId);
+    }
+    else if (e.target.closest('.view-btn')) {
+        const btn = e.target.closest('.view-btn');
+        const notificationId = btn.dataset.id;
+        window.location.href = `/modification_details/${notificationId}`;
+    }
+});
+document.addEventListener('click', (e) => {
+    if (e.target.closest('.view-btn')) {
+        const btn = e.target.closest('.view-btn');
+        const notificationId = btn.dataset.id;
+        window.location.href = `/modification_details/${notificationId}`;
+    }
+});
+document.addEventListener('click', (e) => {
+    if (e.target.closest('.view-btn')) {
+        const btn = e.target.closest('.view-btn');
+        const requestId = btn.dataset.id;
+        window.location.href = `/modification_details/${requestId}`;
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadReadModificationLiaisons(); 
+    updateNotificationCount();
+});
+        function addEventListeners() {
+            document.querySelectorAll('.btn-validate').forEach(button => {
+                button.addEventListener('click', function() {
+                    const requestId = this.getAttribute('data-id');
+                    if (confirm('Êtes-vous sûr de vouloir valider cette demande ?')) {
+                        validateRequest(requestId, true);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.btn-reject').forEach(button => {
+                button.addEventListener('click', function() {
+                    const requestId = this.getAttribute('data-id');
+                    if (confirm('Êtes-vous sûr de vouloir refuser cette demande ?')) {
+                        validateRequest(requestId, false);
+                    }
+                });
+            });
+        }
+
+        function validateRequest(requestId, isApproved) {
+            const status = isApproved ? 'validé' : 'refusé';
+            
+            fetch('/update_liaison_status', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ 
+                    request_id: requestId,
+                    status: status
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const requestRow = document.querySelector(`tr[data-request-id="${requestId}"]`);
+                    if (requestRow) {
+                        const statusCell = requestRow.querySelector('.status-cell');
+                        statusCell.innerHTML = isApproved 
+                            ? '<span class="badge bg-success">Validé</span>'
+                            : '<span class="badge bg-danger">Refusé</span>';
+                        
+                        const actionsCell = requestRow.querySelector('.actions-cell');
+                        actionsCell.innerHTML = ''; 
+                    }
+                } else {
+                    alert('Erreur: ' + (data.error || 'Échec de la validation'));
+                }
+            })
+            .catch(error => {
+                alert('Erreur: ' + error.message);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlElement = document.documentElement;
+            
+            const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const currentTheme = localStorage.getItem('theme') || (userPrefersDark ? 'dark' : 'light');
+            
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
+                    htmlElement.setAttribute('data-bs-theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon fa-lg text-dark"></i>';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    htmlElement.setAttribute('data-bs-theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun fa-lg text-white"></i>';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+            
+            updateNotificationCount();
+            loadPendingRequests();
+            
+            var socket = io.connect('http://' + document.domain + ':' + location.port);
+            socket.on('new_modification_notification', function(data) {
+                updateNotificationCount();
+            });
+        });
+         document.addEventListener('click', function(e) {
+            if (e.target.closest('.create-devis-btn')) {
+                const btn = e.target.closest('.create-devis-btn');
+                const notificationId = btn.dataset.id;
+                const liaisonId = btn.dataset.liaisonId;
+                const client = btn.dataset.client;
+                const institution = btn.dataset.institution;
+                
+                document.getElementById('liaison_id').value = liaisonId;
+                document.getElementById('notification_id').value = notificationId;
+                document.getElementById('client').value = client;
+                document.getElementById('institution').value = institution;
+                document.getElementById('date_devis').valueAsDate = new Date();
+                
+                const devisModal = new bootstrap.Modal(document.getElementById('devisModal'));
+                devisModal.show();
+            }
+            
+            if (e.target.closest('.view-devis-btn')) {
+                const btn = e.target.closest('.view-devis-btn');
+                const devisId = btn.dataset.devisId;
+                alert(`Visualisation du devis ID: ${devisId}\nCette fonctionnalité sera implémentée ultérieurement.`);
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('addService').addEventListener('click', function() {
+                const servicesContainer = document.getElementById('servicesContainer');
+                const newService = document.createElement('div');
+                newService.className = 'service-item row mb-2';
+                newService.innerHTML = `
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" name="service_nom[]" placeholder="Nom du service" required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="number" class="form-control" name="service_prix[]" placeholder="Prix (DA)" step="0.01" min="0" required>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-danger btn-sm remove-service">×</button>
+                    </div>
+                `;
+                servicesContainer.appendChild(newService);
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-service')) {
+                    const serviceItem = e.target.closest('.service-item');
+                    if (serviceItem) {
+                        serviceItem.remove();
+                    }
+                }
+            });
+            
+            document.getElementById('saveDevisBtn').addEventListener('click', function() {
+                const form = document.getElementById('devisForm');
+                const formData = new FormData(form);
+                
+                if (!formData.get('montant') || formData.get('montant') <= 0) {
+                    let total = 0;
+                    const prices = document.querySelectorAll('input[name="service_prix[]"]');
+                    prices.forEach(priceInput => {
+                        total += parseFloat(priceInput.value) || 0;
+                    });
+                    document.getElementById('montant').value = total.toFixed(2);
+                    formData.set('montant', total.toFixed(2));
+                }
+                
+                if (!formData.get('date_devis') || !formData.get('montant') || !formData.get('details')) {
+                    alert('Veuillez remplir tous les champs obligatoires');
+                    return;
+                }
+                
+                fetch('/save_devis', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(Object.fromEntries(formData))
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Devis enregistré avec succès');
+                        const devisModal = bootstrap.Modal.getInstance(document.getElementById('devisModal'));
+                        devisModal.hide();
+                        loadReadModificationLiaisons();
+                    } else {
+                        alert('Erreur: ' + (data.error || 'Échec de l\'enregistrement du devis'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Erreur:', error);
+                    alert('Erreur réseau: ' + error.message);
+                });
+            });
+        });
+        
+    </script>
+</body>
+</html>

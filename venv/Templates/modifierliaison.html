@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Mes Demandes - Algérie Télécom</title>
+
+  <!-- Favicons -->
+  <link href="static/assets/img/favicon.png" rel="icon" />
+  <link href="static/assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap CSS -->
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    /* Palette : bleu clair (#4A90E2), bleu foncé (#2C3E50), gris clair (#E5E7EB), blanc (#FFFFFF) */
+
+    body {
+      font-family: 'Nunito', 'Roboto', Arial, sans-serif;
+      background: linear-gradient(135deg, #2c3e50 0%, #4a90e2 100%);
+      min-height: 100vh;
+      margin: 0;
+      color: #f0f4f8;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    /* Header - MODIFICATIONS APPLIQUÉES */
+    header {
+      background: rgba(44, 62, 80, 0.93);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.18);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    header .logo-container {
+  display: flex;
+  align-items: center;
+  position: relative; /* plus absolute */
+  left: 0;
+  top: 0;
+  transform: none;
+  margin-left: 0; /* optionnel, pour être sûr */
+}
+
+    .logo-at {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      transition: transform 0.3s ease, left 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-at:hover {
+      transform: translateX(-5px);
+    }
+
+    .sitename-glassled {
+      font-family: 'Nunito', 'Roboto', Arial, sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 
+        0 0 8px rgba(74, 144, 226, 0.8),
+        0 0 15px rgba(74, 144, 226, 0.5),
+        0 0 20px rgba(74, 144, 226, 0.3),
+        0 2px 6px rgba(0, 0, 0, 0.3);
+      user-select: none;
+      transition: text-shadow 0.3s;
+      line-height: 1.1;
+      padding-left: 0.2rem;
+      margin-left: 15px;
+    }
+
+    .sitename-glassled:hover {
+      text-shadow: 
+        0 0 10px rgba(74, 144, 226, 0.9),
+        0 0 20px rgba(74, 144, 226, 0.6),
+        0 0 30px rgba(74, 144, 226, 0.4),
+        0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    nav {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      color: #dbe9f4;
+      margin-left: 1.7rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 1.08rem;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #ffffff;
+      text-shadow: 0 0 8px #4a90e2;
+    }
+
+    .nav-icon {
+      font-size: 1.8rem;
+      vertical-align: middle;
+      color: inherit;
+      transition: color 0.2s, text-shadow 0.2s;
+      filter: drop-shadow(0 0 8px #4a90e2);
+    }
+
+    nav a:hover .nav-icon,
+    nav a.active .nav-icon {
+      color: #fff;
+      filter: drop-shadow(0 0 16px #4a90e2);
+    }
+
+    nav .btn-outline-primary {
+      border-color: #4a90e2;
+      color: #4a90e2;
+      transition: all 0.3s;
+      font-weight: 600;
+      font-size: 0.97rem;
+      margin-left: 1.7rem;
+    }
+
+    nav .btn-outline-primary:hover {
+      background-color: #4a90e2;
+      color: #fff;
+      box-shadow: 0 0 12px #4a90e2;
+      border-color: #4a90e2;
+    }
+
+    @media (max-width: 700px) {
+      header .container {
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 80px;
+      }
+
+      header .logo-container {
+        position: absolute;
+        left: 0;
+        top: 10px;
+        transform: none;
+      }
+
+      .sitename-glassled {
+        font-size: 1.8rem;
+      }
+
+      .logo-at {
+        width: 80px;
+        height: 80px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      nav a {
+        font-size: 1rem;
+        margin-left: 1rem;
+      }
+
+      .nav-icon {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* Main */
+    main.container {
+      max-width: 1150px;
+      margin: 3rem auto 5rem;
+      padding: 2rem 1rem;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.22);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #eaf6ff;
+    }
+
+    main h2 {
+      font-weight: 800;
+      font-size: 2.1rem;
+      text-align: center;
+      margin-bottom: 2.3rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      letter-spacing: 0.04em;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      border-radius: 18px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      background: rgba(44, 62, 80, 0.13);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 1.2rem;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+
+    table.custom-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 0.7rem;
+      color: #eaf6ff;
+      font-weight: 500;
+      font-size: 1rem;
+      table-layout: auto;
+      margin: 0;
+      background: transparent;
+      user-select: none;
+      cursor: default;
+    }
+
+    table.custom-table thead tr th {
+      background: rgba(44, 62, 80, 0.92);
+      color: #a8c0ff;
+      padding: 14px 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      border-radius: 12px 12px 0 0;
+      border: none;
+      text-align: center;
+      text-transform: capitalize;
+      user-select: none;
+    }
+
+    table.custom-table tbody tr {
+      background: linear-gradient(90deg, rgba(74, 144, 226, 0.18) 0%, rgba(44, 62, 80, 0.19) 100%);
+      border-radius: 14px;
+      transition: background 0.3s, box-shadow 0.3s;
+      box-shadow: 0 2px 16px rgba(44, 62, 80, 0.11);
+      cursor: default;
+    }
+
+    table.custom-table tbody tr:hover {
+      background: linear-gradient(90deg, rgba(74, 144, 226, 0.38) 0%, rgba(44, 62, 80, 0.28) 100%);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(74, 144, 226, 0.18);
+    }
+
+    table.custom-table tbody td {
+      padding: 13px 10px;
+      border: none;
+      color: #eaf6ff;
+      vertical-align: middle;
+      font-size: 1rem;
+      text-align: center;
+      background: transparent;
+      user-select: none;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: #4a90e2;
+      border: none;
+      box-shadow: 0 4px 10px rgba(74, 144, 226, 0.28);
+      transition: background-color 0.3s, box-shadow 0.3s;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 0.38rem 1rem;
+    }
+
+    .btn-primary:hover {
+      background-color: #2c3e50;
+      box-shadow: 0 6px 14px rgba(44, 62, 80, 0.18);
+      color: #fff;
+    }
+
+    /* Modal Glass Effect */
+    .modal-content {
+      background: rgba(44, 62, 80, 0.92);
+      border-radius: 20px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #eef3f7;
+      box-shadow: 0 8px 24px rgba(74, 144, 226, 0.18);
+    }
+
+    .modal-header,
+    .modal-footer {
+      border: none;
+      padding: 1rem 2rem;
+      background: transparent;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      color: #dbe9f4;
+      text-shadow: 0 0 6px #4a90e2;
+      font-size: 1.3rem;
+    }
+
+    .btn-close {
+      filter: invert(1);
+    }
+
+    .form-label {
+      color: #dbe9f4;
+      font-weight: 600;
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.23);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #eaf6ff;
+      font-weight: 500;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(74, 144, 226, 0.13);
+    }
+
+    .form-control:focus {
+      background: rgba(255, 255, 255, 0.32);
+      border-color: #4a90e2;
+      outline: none;
+      box-shadow: 0 0 12px #4a90e2;
+      color: #fff;
+    }
+
+    .form-control::placeholder {
+      color: #a8c0ff;
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      main.container {
+        padding: 1rem 0.2rem;
+      }
+
+      .table-responsive {
+        padding: 0.5rem 0.2rem;
+      }
+
+      table.custom-table thead tr th,
+      table.custom-table tbody td {
+        font-size: 0.95rem;
+        padding: 9px 4px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      header .container {
+        padding-top: 70px;
+      }
+
+      .sitename-glassled {
+        font-size: 1.5rem;
+      }
+
+      .logo-at {
+        width: 70px;
+        height: 70px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav a {
+        margin: 0 0.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <header>
+    <div class="container">
+      <div class="logo-container">
+        <img src="{{ url_for('static', filename='assets/images1/logo-at.png') }}"
+             alt="Logo Algérie Télécom"
+             class="logo-at">
+        <span class="sitename-glassled">Algérie Télécom</span>
+      </div>
+      <nav>
+        <a href="{{ url_for('about') }}" class="active" title="Accueil">
+          <i class="bi bi-house-door-fill nav-icon"></i>
+        </a>
+        <a href="contact.html" title="Contact">
+          <i class="bi bi-telephone-fill nav-icon"></i>
+        </a>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-primary btn-sm">Se déconnecter</a>
+      </nav>
+    </div>
+  </header>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show mt-3" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+  <main class="container">
+    <h2>Mes demandes</h2>
+    <div class="table-responsive">
+      <table class="table custom-table align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Extrémité&nbsp;A</th>
+            <th>Extrémité&nbsp;B</th>
+            <th>Institution</th>
+            <th>SIRET</th>
+            <th>Liaison</th>
+            <th>Temporaire</th>
+            <th>Redondance</th>
+            <th>Création</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in demandes %}
+          <tr>
+            <td>{{ d[0] }}</td>
+            <td>{{ d[1] }}</td>
+            <td>{{ d[2] }}</td>
+            <td>{{ d[3] }}</td>
+            <td>{{ d[4] }}</td>
+            <td>{{ d[5] }}</td>
+            <td>{{ d[6] }}</td>
+            <td>{{ d[7] }}</td>
+            <td>{{ d[8] }}</td>
+            <td>
+              <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modifModal{{ d[0] }}">
+                Modifier
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  {% for d in demandes %}
+  <div class="modal fade" id="modifModal{{ d[0] }}" tabindex="-1" aria-labelledby="modifModalLabel{{ d[0] }}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form method="POST" action="/demande_modification">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modifModalLabel{{ d[0] }}">Modifier la liaison ID {{ d[0] }}</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" name="liaison_id" value="{{ d[0] }}" />
+            <div class="mb-3">
+              <label for="extremite_a_{{ d[0] }}" class="form-label">Nouvelle extrémité A</label>
+              <input type="text" class="form-control" id="extremite_a_{{ d[0] }}" name="extremite_a" value="{{ d[1] }}" />
+            </div>
+            <div class="mb-3">
+              <label for="extremite_b_{{ d[0] }}" class="form-label">Nouvelle extrémité B</label>
+              <input type="text" class="form-control" id="extremite_b_{{ d[0] }}" name="extremite_b" value="{{ d[2] }}" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  <script>
+function validateForm(id) {
+    const extremiteA = document.getElementById(`extremite_a_${id}`).value;
+    const extremiteB = document.getElementById(`extremite_b_${id}`).value;
+    
+    if (!extremiteA || !extremiteB) {
+        alert("Les deux extrémités doivent être remplies!");
+        return false;
+    }
+    
+    if (extremiteA === extremiteB) {
+        alert("Les extrémités A et B ne peuvent pas être identiques!");
+        return false;
+    }
+    
+    return true;
+}
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    document.querySelectorAll('.alert-dismissible').forEach(function(alert) {
+      alert.classList.remove('show');
+      alert.classList.add('fade');
+      setTimeout(function() {
+        alert.remove();
+      }, 500);
+    });
+  }, 10000); 
+});
+</script>
+
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

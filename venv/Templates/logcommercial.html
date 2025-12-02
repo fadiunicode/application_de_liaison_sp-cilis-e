@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion - Algérie Télécom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0a1522;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Bouquet de fibres amélioré - orientation bas gauche vers haut droit */
+    #bouquet {
+      position: fixed;
+      bottom: -10%;
+      left: -10%;
+      width: 120%;
+      height: 120%;
+      pointer-events: none;
+      z-index: 0;
+      transform: rotate(0deg);
+      transform-origin: bottom left;
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    .fiber {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(0, 242, 254, 0.8), rgba(79, 172, 254, 0.8), transparent);
+      border-radius: 2px;
+      transform-origin: bottom left;
+      filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.7));
+      animation: sway 6s ease-in-out infinite alternate;
+      opacity: 0.7;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.05) rotate(1deg); }
+    }
+
+    @keyframes sway {
+      0% { transform: rotate(30deg) scaleY(0.95); }
+      100% { transform: rotate(60deg) scaleY(1.05); }
+    }
+
+    .login-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 400px;
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .login-box img.logo {
+      max-width: 100px;
+      margin-bottom: 20px;
+    }
+
+    .login-box h2 {
+      margin-bottom: 30px;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .login-box label {
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: block;
+      text-align: left;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .login-box input::placeholder {
+      color: #ddd;
+    }
+
+    .login-box button {
+      width: 100%;
+      background: linear-gradient(to right, #00f2fe, #4facfe);
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .login-box button:hover {
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+    }
+
+    .login-box .footer {
+      font-size: 13px;
+      margin-top: 20px;
+      color: #ccc;
+    }
+
+    .login-box .footer a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .flash {
+      background: rgba(255, 0, 0, 0.1);
+      color: #ffcccc;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bouquet"></div>
+
+  <div class="login-box">
+    <img src="{{ url_for('static', filename='assets/images1/logo-at.png') }}" alt="Logo Algérie Télécom" class="logo">
+    <h2>Bienvenue chez Algérie Télécom</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('log') }}">
+      <label for="username">Nom d'utilisateur</label>
+      <input type="text" id="username" name="username" placeholder="Entrez votre identifiant" required>
+
+      <label for="password">Mot de passe</label>
+      <input type="password" id="password" name="password" placeholder="********" required>
+
+      <button type="submit">Se connecter</button>
+    </form>
+
+    <div class="footer">
+      <p><a href="#">Mot de passe oublié ?</a></p>
+    </div>
+  </div>
+
+  <script>
+    const bouquet = document.getElementById('bouquet');
+    const total = 25; 
+
+    for (let i = 0; i < total; i++) {
+      const fiber = document.createElement('div');
+      fiber.classList.add('fiber');
+      
+      const height = 80 + Math.random() * 70;
+      fiber.style.height = `${height}vh`;
+      
+      const baseAngle = 30;
+      const angleVariation = 30;
+      const angle = baseAngle + (i / total) * angleVariation;
+      
+      const leftPos = Math.random() * 20;
+      const bottomPos = Math.random() * 10;
+      
+      fiber.style.left = `${leftPos}%`;
+      fiber.style.bottom = `${bottomPos}%`;
+      fiber.style.transformOrigin = 'bottom left';
+      fiber.style.transform = `rotate(${angle}deg)`;
+      
+      const delay = Math.random() * 5;
+      const duration = 5 + Math.random() * 3;
+      fiber.style.animationDelay = `${delay}s`;
+      fiber.style.animationDuration = `${duration}s`;
+      
+      fiber.style.opacity = 0.5 + Math.random() * 0.5;
+      fiber.style.width = `${1 + Math.random() * 3}px`;
+      
+      bouquet.appendChild(fiber);
+    }
+
+    const mainFiber = document.createElement('div');
+    mainFiber.classList.add('fiber');
+    mainFiber.style.height = '120vh';
+    mainFiber.style.left = '5%';
+    mainFiber.style.bottom = '5%';
+    mainFiber.style.width = '4px';
+    mainFiber.style.opacity = '0.9';
+    mainFiber.style.transform = 'rotate(45deg)';
+    mainFiber.style.animation = 'sway 8s ease-in-out infinite alternate';
+    mainFiber.style.background = 'linear-gradient(180deg, rgba(0, 242, 254, 0.9), rgba(79, 172, 254, 0.9), transparent)';
+    bouquet.appendChild(mainFiber);
+  </script>
+
+</body>
+</html>

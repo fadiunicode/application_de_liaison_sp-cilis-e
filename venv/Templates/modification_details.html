@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de la modification</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">Détails de la demande de modification</h1>
+        
+        {% if notification %}
+        <div class="card">
+            <div class="card-body">
+                <p><strong>ID Notification:</strong> {{ notification[0] }}</p>
+                <p><strong>ID Liaison:</strong> {{ notification[1] }}</p>
+                <p><strong>Nouvelle Extrémité A:</strong> {{ notification[2] }}</p>
+                <p><strong>Nouvelle Extrémité B:</strong> {{ notification[3] }}</p>
+                <p><strong>Date de demande:</strong> {{ notification[4] }}</p>
+                
+                <div class="mt-4">
+                    <button class="btn btn-success">Approuver</button>
+                    <button class="btn btn-danger">Rejeter</button>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-danger">
+            Notification introuvable
+        </div>
+        {% endif %}
+        
+        <a href="{{ url_for('demandes_de_modification') }}" class="btn btn-primary mt-3">
+            Retour à la liste
+        </a>
+    </div>
+</body>
+</html>
